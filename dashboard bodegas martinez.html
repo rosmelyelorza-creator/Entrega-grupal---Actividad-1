@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Martínez Lacuesta – Dashboard Comercial</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ── BRAND TOKENS ─────────────────────────────────────── */
+:root{
+  --cream:#F5F0E8;
+  --cream2:#EDE6D6;
+  --cream3:#E0D5C1;
+  --parchment:#D4C9A8;
+  --gold:#B8935A;
+  --gold2:#9A7440;
+  --gold3:#7A5A28;
+  --burgundy:#6B1E2A;
+  --burgundy2:#8B2535;
+  --burgundy3:#A8303E;
+  --burgundy-light:#C4566A;
+  --ink:#1A1208;
+  --ink2:#2C1F0E;
+  --ink3:#3D2E18;
+  --smoke:#7A6E5C;
+  --smoke2:#9B8E7A;
+  --smoke3:#B8AB96;
+  --white:#FDFAF4;
+
+  --bg:var(--cream);
+  --bg2:var(--white);
+  --bg3:var(--cream2);
+  --bg4:var(--cream3);
+  --border:var(--parchment);
+  --border2:var(--smoke3);
+
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'Raleway',sans-serif;
+  --body:'EB Garamond',Georgia,serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:13px;overflow:hidden;}
+
+/* ── LAYOUT ─────────────────────────────────────────────*/
+.app{display:grid;grid-template-columns:210px 1fr;grid-template-rows:56px 1fr;height:100vh;}
+
+/* ── TOPBAR ─────────────────────────────────────────────*/
+.topbar{
+  grid-column:1/-1;
+  background:var(--ink);
+  border-bottom:1px solid var(--gold3);
+  display:flex;align-items:center;
+  padding:0 20px;gap:14px;z-index:100;
+}
+.topbar-brand{display:flex;align-items:center;gap:10px;}
+.topbar-shield{
+  width:28px;height:28px;
+  background:var(--burgundy);
+  border:1px solid var(--gold3);
+  clip-path:polygon(50% 0%,100% 15%,100% 70%,50% 100%,0% 70%,0% 15%);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.topbar-name{
+  font-family:var(--serif);
+  font-size:14px;
+  color:var(--cream);
+  letter-spacing:.5px;
+}
+.topbar-name em{color:var(--gold);font-style:normal;}
+.topbar-since{font-size:9px;color:var(--smoke2);letter-spacing:2px;text-transform:uppercase;}
+.topbar-divider{width:1px;height:24px;background:var(--ink3);margin:0 4px;}
+.topbar select{
+  background:var(--ink2);border:1px solid var(--ink3);
+  color:var(--cream2);padding:3px 8px;border-radius:2px;
+  font-size:10px;font-family:var(--sans);cursor:pointer;
+}
+.topbar label{font-size:9px;color:var(--smoke2);text-transform:uppercase;letter-spacing:1px;}
+.thr-pill{
+  padding:3px 10px;border-radius:2px;border:1px solid var(--ink3);
+  cursor:pointer;font-size:9px;font-weight:600;color:var(--smoke2);
+  font-family:var(--sans);text-transform:uppercase;letter-spacing:1px;
+  transition:all .15s;
+}
+.thr-pill.t15{background:rgba(184,147,90,.2);border-color:var(--gold2);color:var(--gold);}
+.thr-pill.t20{background:rgba(107,30,42,.3);border-color:var(--burgundy);color:var(--burgundy-light);}
+.thr-pill.t30{background:rgba(107,30,42,.5);border-color:var(--burgundy2);color:#f08090;}
+.cs-row{margin-left:auto;display:flex;gap:12px;align-items:center;}
+.cs-item{display:flex;align-items:center;gap:4px;font-size:9px;color:var(--smoke2);text-transform:uppercase;letter-spacing:1px;}
+.cs-dot{width:6px;height:6px;border-radius:50%;}
+
+/* ── SIDEBAR ─────────────────────────────────────────────*/
+.sidebar{
+  background:var(--ink2);
+  border-right:1px solid var(--gold3);
+  display:flex;flex-direction:column;overflow-y:auto;
+}
+.sidebar-head{
+  padding:16px 16px 10px;
+  border-bottom:1px solid var(--ink3);
+}
+.sidebar-crest{
+  font-family:var(--serif);font-size:11px;
+  color:var(--gold);text-transform:uppercase;letter-spacing:2px;
+  margin-bottom:2px;
+}
+.sidebar-loc{font-size:9px;color:var(--smoke2);letter-spacing:1px;}
+.nav-lbl{
+  font-size:8px;text-transform:uppercase;letter-spacing:2px;
+  color:var(--smoke);padding:10px 14px 3px;font-family:var(--sans);
+}
+.nav-item{
+  display:flex;align-items:center;gap:8px;
+  padding:7px 14px;cursor:pointer;
+  font-size:10px;color:var(--smoke3);
+  border-left:2px solid transparent;
+  font-family:var(--sans);letter-spacing:.5px;
+  text-transform:uppercase;transition:all .15s;
+}
+.nav-item:hover{background:rgba(184,147,90,.08);color:var(--cream2);}
+.nav-item.active{
+  background:rgba(107,30,42,.25);
+  border-left-color:var(--gold);
+  color:var(--cream);
+}
+.nav-ornament{font-size:9px;color:var(--smoke);opacity:.6;}
+
+/* ── MAIN ─────────────────────────────────────────────── */
+.main{overflow-y:auto;background:var(--cream);}
+.view{display:none;padding:20px;}
+.view.active{display:block;}
+
+/* ── TYPOGRAPHY ──────────────────────────────────────────*/
+.view-title{
+  font-family:var(--serif);font-size:22px;font-weight:400;
+  color:var(--ink);margin-bottom:2px;
+}
+.view-title em{font-style:italic;color:var(--burgundy);}
+.view-sub{
+  font-family:var(--body);font-size:12px;
+  color:var(--smoke);margin-bottom:16px;
+  border-left:2px solid var(--gold);padding-left:10px;
+}
+.section-label{
+  font-family:var(--sans);font-size:8px;
+  text-transform:uppercase;letter-spacing:3px;
+  color:var(--smoke);margin-bottom:6px;
+}
+.card-title{
+  font-family:var(--sans);font-size:8px;
+  text-transform:uppercase;letter-spacing:2px;
+  color:var(--smoke);margin-bottom:8px;
+}
+
+/* ── CARDS ────────────────────────────────────────────── */
+.card{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:2px;
+  padding:14px 16px;
+}
+.card-accent{border-left:3px solid var(--gold);}
+.card-danger{border-left:3px solid var(--burgundy);}
+.card-success{border-left:3px solid #5A8A4A;}
+
+/* ── GRIDS ─────────────────────────────────────────────── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;}
+
+/* ── KPI CARDS ─────────────────────────────────────────── */
+.kpi-card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:2px;padding:12px 14px;
+  border-top:3px solid var(--gold);
+}
+.kv{
+  font-family:var(--serif);font-size:22px;font-weight:400;
+  line-height:1;margin:4px 0 3px;color:var(--ink);
+}
+.ks{font-family:var(--sans);font-size:9px;color:var(--smoke);text-transform:uppercase;letter-spacing:1px;}
+.kd{font-family:var(--sans);font-size:10px;font-weight:500;margin-top:3px;}
+.up{color:#4A7A3A;}.down{color:var(--burgundy2);}.warn{color:var(--gold2);}
+
+/* ── HORIZONTAL RULE / ORNAMENT ─────────────────────────*/
+.ornament{
+  display:flex;align-items:center;gap:10px;
+  color:var(--gold);font-size:10px;
+  margin:14px 0 10px;
+}
+.ornament::before,.ornament::after{
+  content:'';flex:1;height:1px;
+  background:linear-gradient(to right,transparent,var(--parchment),transparent);
+}
+
+/* ── BARS ───────────────────────────────────────────────*/
+.bar-row{display:flex;align-items:center;gap:8px;margin-bottom:7px;}
+.bar-lbl{font-family:var(--sans);font-size:10px;color:var(--smoke);min-width:88px;text-align:right;text-transform:uppercase;letter-spacing:.5px;}
+.bar-track{flex:1;background:var(--cream3);border-radius:1px;height:16px;overflow:hidden;}
+.bar-fill{height:100%;display:flex;align-items:center;padding-left:7px;font-family:var(--sans);font-size:9px;font-weight:600;color:var(--white);letter-spacing:.5px;transition:width .6s ease;}
+.bar-val{font-family:var(--sans);font-size:10px;color:var(--smoke);min-width:44px;}
+
+/* ── TABLES ─────────────────────────────────────────────*/
+table{width:100%;border-collapse:collapse;}
+th{
+  background:var(--cream3);color:var(--smoke);
+  padding:6px 9px;text-align:left;
+  font-size:8px;text-transform:uppercase;letter-spacing:1.5px;
+  font-family:var(--sans);border-bottom:1px solid var(--border);
+}
+td{padding:6px 9px;border-bottom:1px solid var(--cream2);font-size:11px;color:var(--ink3);font-family:var(--body);}
+tr:hover td{background:rgba(184,147,90,.04);}
+.tb{font-weight:500;color:var(--ink);font-family:var(--body);}
+
+/* ── BADGES ─────────────────────────────────────────────*/
+.badge{
+  display:inline-block;padding:2px 8px;border-radius:1px;
+  font-size:8px;font-weight:600;font-family:var(--sans);
+  text-transform:uppercase;letter-spacing:1px;
+}
+.br{background:rgba(107,30,42,.15);color:var(--burgundy);border:1px solid rgba(107,30,42,.3);}
+.by{background:rgba(184,147,90,.15);color:var(--gold2);border:1px solid rgba(184,147,90,.3);}
+.bg{background:rgba(74,122,58,.12);color:#3A6A2A;border:1px solid rgba(74,122,58,.3);}
+.bb{background:rgba(30,70,120,.1);color:#1E4678;border:1px solid rgba(30,70,120,.25);}
+.bx{background:var(--cream3);color:var(--smoke);border:1px solid var(--border);}
+
+/* ── ALERTS ─────────────────────────────────────────────*/
+.alert-bar{
+  border-radius:2px;padding:9px 12px;margin-bottom:8px;
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:10px;line-height:1.6;
+}
+.alert-bar.red{background:rgba(107,30,42,.08);border:1px solid rgba(107,30,42,.25);border-left:3px solid var(--burgundy);}
+.alert-bar.yellow{background:rgba(184,147,90,.08);border:1px solid rgba(184,147,90,.2);border-left:3px solid var(--gold);}
+.alert-bar.green{background:rgba(74,122,58,.07);border:1px solid rgba(74,122,58,.2);border-left:3px solid #5A8A4A;}
+
+/* ── PROGRESS ───────────────────────────────────────────*/
+.progress{background:var(--cream3);border-radius:1px;height:5px;margin-top:6px;overflow:hidden;}
+.progress-fill{height:100%;border-radius:1px;transition:width .6s;}
+
+/* ── TABS ───────────────────────────────────────────────*/
+.tab-row{display:flex;gap:0;margin-bottom:14px;border-bottom:1px solid var(--border);}
+.tab{
+  padding:7px 14px;font-size:9px;cursor:pointer;
+  color:var(--smoke);border-bottom:2px solid transparent;
+  margin-bottom:-1px;transition:all .15s;font-family:var(--sans);
+  text-transform:uppercase;letter-spacing:1px;
+}
+.tab:hover{color:var(--ink);}
+.tab.active{color:var(--burgundy);border-bottom-color:var(--burgundy);}
+.tp{display:none;}.tp.active{display:block;}
+
+/* ── INPUTS ─────────────────────────────────────────────*/
+input,textarea,select.inp{
+  background:var(--white);border:1px solid var(--border2);
+  color:var(--ink);padding:5px 9px;border-radius:2px;
+  font-size:11px;width:100%;font-family:var(--body);
+}
+input:focus,textarea:focus{outline:none;border-color:var(--gold);}
+textarea{resize:vertical;min-height:52px;}
+.fr{margin-bottom:8px;}
+.fr label{font-size:9px;color:var(--smoke);display:block;margin-bottom:3px;text-transform:uppercase;letter-spacing:1px;font-family:var(--sans);}
+
+/* ── BUTTONS ────────────────────────────────────────────*/
+.btn{
+  background:var(--white);border:1px solid var(--border);
+  color:var(--smoke);padding:5px 14px;border-radius:2px;
+  cursor:pointer;font-size:9px;font-family:var(--sans);
+  text-transform:uppercase;letter-spacing:1px;
+  transition:all .15s;
+}
+.btn:hover{border-color:var(--gold);color:var(--ink);}
+.btn-p{
+  background:var(--burgundy);border-color:var(--burgundy2);
+  color:var(--cream);
+}
+.btn-p:hover{background:var(--burgundy2);}
+.btn-g{background:rgba(74,122,58,.1);border-color:rgba(74,122,58,.3);color:#3A6A2A;}
+
+/* ── MODAL ──────────────────────────────────────────────*/
+.modal-bg{
+  position:fixed;inset:0;background:rgba(26,18,8,.7);
+  z-index:500;display:none;align-items:center;justify-content:center;
+}
+.modal-bg.open{display:flex;}
+.modal{
+  background:var(--white);border:1px solid var(--border);
+  border-top:3px solid var(--gold);
+  border-radius:2px;width:480px;max-width:95vw;
+  padding:20px;max-height:85vh;overflow-y:auto;
+}
+
+/* ── DATA MANAGER ───────────────────────────────────────*/
+.dm-toolbar{
+  display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+  margin-bottom:12px;padding:10px 14px;
+  background:var(--white);border:1px solid var(--border);
+  border-radius:2px;
+}
+.sheet-tab{
+  padding:4px 12px;border-radius:2px;cursor:pointer;
+  font-size:9px;font-weight:600;color:var(--smoke);
+  border:1px solid var(--border);font-family:var(--sans);
+  text-transform:uppercase;letter-spacing:1px;transition:all .15s;
+}
+.sheet-tab:hover:not(.active){border-color:var(--gold2);color:var(--ink);}
+.sheet-tab.active{background:var(--burgundy);border-color:var(--burgundy2);color:var(--cream);}
+.editable-table{width:100%;border-collapse:collapse;font-size:10px;}
+.editable-table thead tr th{
+  background:var(--ink);color:var(--cream2);
+  padding:7px 8px;text-align:left;border:1px solid var(--ink3);
+  font-size:8px;text-transform:uppercase;letter-spacing:1.5px;
+  font-family:var(--sans);white-space:nowrap;
+  position:sticky;top:0;z-index:10;
+}
+.editable-table td{border:1px solid var(--cream3);padding:0;}
+.editable-table td input{
+  border:none;background:transparent;
+  color:var(--ink);padding:5px 8px;
+  font-size:10px;width:100%;min-width:60px;
+  font-family:var(--body);
+}
+.editable-table td input:focus{background:rgba(184,147,90,.1);color:var(--ink);outline:none;}
+.editable-table tr:hover td{background:rgba(184,147,90,.03);}
+.editable-table tr.changed td{background:rgba(184,147,90,.07);}
+.editable-table td.row-actions{padding:3px 5px;text-align:center;}
+.dm-stats{display:flex;gap:10px;font-size:9px;color:var(--smoke);margin-left:auto;font-family:var(--sans);text-transform:uppercase;letter-spacing:1px;}
+.dm-stats span{color:var(--ink3);}
+
+/* ── TOAST ──────────────────────────────────────────────*/
+#toast{
+  position:fixed;bottom:20px;right:20px;
+  background:var(--ink);border:1px solid var(--gold3);
+  border-left:3px solid var(--gold);
+  padding:9px 16px;border-radius:2px;
+  font-size:10px;color:var(--cream);
+  font-family:var(--sans);text-transform:uppercase;letter-spacing:.5px;
+  z-index:1000;display:none;max-width:280px;
+  box-shadow:0 4px 20px rgba(26,18,8,.3);
+}
+
+/* ── PLAN ITEMS ─────────────────────────────────────────*/
+.plan-item{
+  background:var(--white);border:1px solid var(--border);
+  border-left:3px solid var(--gold);border-radius:2px;
+  padding:12px 14px;margin-bottom:8px;
+}
+.plan-header{display:flex;align-items:center;gap:7px;margin-bottom:6px;}
+.plan-title{font-family:var(--body);font-size:12px;font-weight:500;color:var(--ink);flex:1;}
+
+/* ── CONN ────────────────────────────────────────────────*/
+.conn-card{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 12px;background:var(--white);
+  border:1px solid var(--border);border-radius:2px;margin-bottom:8px;
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-brand">
+    <div class="topbar-shield"></div>
+    <div>
+      <div class="topbar-name">Martínez <em>Lacuesta</em></div>
+      <div class="topbar-since">Haro · La Rioja · Desde 1895</div>
+    </div>
+  </div>
+  <div class="topbar-divider"></div>
+  <span style="font-size:9px;color:var(--smoke);text-transform:uppercase;letter-spacing:1px;font-family:var(--sans);">Dashboard Comercial</span>
+  <div class="topbar-divider"></div>
+  <label>Período:</label>
+  <select id="selMonth" onchange="updateMonth()">
+    <option value="0">Enero 2023</option><option value="1">Febrero 2023</option>
+    <option value="2">Marzo 2023</option><option value="3">Abril 2023</option>
+    <option value="4" selected>Mayo 2023</option><option value="5">Junio 2023</option>
+  </select>
+  <label style="margin-left:6px;">Alerta:</label>
+  <span class="thr-pill" onclick="setThr(15,this)" data-v="15">15%</span>
+  <span class="thr-pill t20" onclick="setThr(20,this)" data-v="20">20%</span>
+  <span class="thr-pill" onclick="setThr(30,this)" data-v="30">30%</span>
+  <div class="cs-row">
+    <div class="cs-item"><span class="cs-dot" style="background:#5A8A4A;"></span>ERP</div>
+    <div class="cs-item"><span class="cs-dot" style="background:#5A8A4A;"></span>CRM</div>
+    <div class="cs-item"><span class="cs-dot" style="background:var(--gold);"></span>Ventas</div>
+  </div>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="sidebar-head">
+    <div class="sidebar-crest">Martínez Lacuesta</div>
+    <div class="sidebar-loc">Haro · La Rioja · 1895</div>
+  </div>
+  <div class="nav-lbl">Principal</div>
+  <div class="nav-item active" onclick="show('overview',this)"><span class="nav-ornament">—</span> Resumen <span class="badge br" id="alert-count-badge" style="margin-left:auto;font-size:7px;">3</span></div>
+  <div class="nav-item" onclick="show('alerts',this)"><span class="nav-ornament">—</span> Alertas</div>
+  <div class="nav-item" onclick="show('monthly',this)"><span class="nav-ornament">—</span> Ventas mensuales</div>
+  <div class="nav-lbl">Análisis</div>
+  <div class="nav-item" onclick="show('portfolio',this)"><span class="nav-ornament">—</span> Portafolio</div>
+  <div class="nav-item" onclick="show('geography',this)"><span class="nav-ornament">—</span> Geografía</div>
+  <div class="nav-item" onclick="show('channels',this)"><span class="nav-ornament">—</span> Canales</div>
+  <div class="nav-lbl">Clientes</div>
+  <div class="nav-item" onclick="show('clients-new',this)"><span class="nav-ornament">—</span> Nuevos clientes</div>
+  <div class="nav-item" onclick="show('clients-inactive',this)"><span class="nav-ornament">—</span> Clientes inactivos</div>
+  <div class="nav-lbl">Estrategia</div>
+  <div class="nav-item" onclick="show('action-plan',this)"><span class="nav-ornament">—</span> Plan de acción</div>
+  <div class="nav-item" onclick="show('kpis',this)"><span class="nav-ornament">—</span> KPIs · 6 meses</div>
+  <div class="nav-lbl">Datos</div>
+  <div class="nav-item" onclick="show('datamanager',this)"><span class="nav-ornament">—</span> Gestor de datos <span class="badge bb" style="margin-left:auto;font-size:7px;">xlsx</span></div>
+  <div class="nav-item" onclick="show('integrations',this)"><span class="nav-ornament">—</span> Integraciones</div>
+
+  <div style="margin-top:auto;padding:14px 14px 16px;border-top:1px solid var(--ink3);">
+    <div style="font-family:var(--serif);font-size:9px;color:var(--smoke);font-style:italic;line-height:1.6;">"Una vida marcada por el<br/>compromiso con un lugar<br/>y con una tradición."</div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- ══ OVERVIEW ══ -->
+<div class="view active" id="view-overview">
+  <div class="view-title">Resumen <em>ejecutivo</em></div>
+  <div class="view-sub" id="ov-sub">Mayo 2023 · Umbral de alerta activo: 20%</div>
+
+  <div class="g4" style="margin-bottom:12px;">
+    <div class="kpi-card"><div class="card-title">Facturación del mes</div><div class="kv" id="ov-f">1,38 M€</div><div class="kd up" id="ov-fd">▲ +9,5% vs may-22</div></div>
+    <div class="kpi-card"><div class="card-title">Botellas vendidas</div><div class="kv" style="color:var(--ink3);" id="ov-b">510 K</div><div class="kd up" id="ov-bd">▲ +14,2% vs may-22</div></div>
+    <div class="kpi-card"><div class="card-title">Precio medio</div><div class="kv" style="color:var(--gold2);" id="ov-p">2,71 €</div><div class="kd down" id="ov-pd">▼ −4,1% — vigilar mix</div></div>
+    <div class="kpi-card" style="border-top-color:var(--burgundy);"><div class="card-title">Alertas activas</div><div class="kv" style="color:var(--burgundy);" id="ov-a">3</div><div class="kd down">2 zonas · 1 producto</div></div>
+  </div>
+
+  <div class="g2" style="margin-bottom:12px;">
+    <div class="card">
+      <div class="card-title">Ventas por zona — <span id="ov-mes-lbl">Mayo 2023</span></div>
+      <div id="ov-zona-bars" style="margin-top:6px;"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Alertas prioritarias</div>
+      <div id="ov-alerts-preview" style="margin-top:6px;"></div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="card-title">Top 5 referencias este mes</div>
+      <table style="margin-top:6px;"><thead><tr><th>Vino</th><th>M€</th><th>Δ%</th></tr></thead>
+      <tbody id="ov-products"></tbody></table>
+    </div>
+    <div class="card">
+      <div class="card-title">Ventas por canal HORECA</div>
+      <div id="ov-canal-bars" style="margin-top:6px;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ALERTS ══ -->
+<div class="view" id="view-alerts">
+  <div class="view-title"><em>Centro</em> de alertas</div>
+  <div class="view-sub" id="alert-sub">Detección automática de desviaciones · Umbral activo: 20%</div>
+
+  <div class="g2" style="margin-bottom:12px;align-items:start;">
+    <div class="card">
+      <div class="card-title">Umbral de alerta</div>
+      <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;">
+        <span class="thr-pill" onclick="setThr(15,this)" data-v="15">15% — Temprana</span>
+        <span class="thr-pill t20" onclick="setThr(20,this)" data-v="20">20% — Urgente</span>
+        <span class="thr-pill" onclick="setThr(30,this)" data-v="30">30% — Crítico</span>
+      </div>
+      <div class="g3" style="margin-top:12px;gap:8px;">
+        <div style="text-align:center;padding:8px;background:rgba(107,30,42,.06);border:1px solid rgba(107,30,42,.15);border-radius:2px;">
+          <div style="font-family:var(--serif);font-size:22px;color:var(--burgundy);" id="cnt-crit">1</div>
+          <div style="font-size:8px;color:var(--smoke);text-transform:uppercase;letter-spacing:1px;">Crítico</div>
+        </div>
+        <div style="text-align:center;padding:8px;background:rgba(107,30,42,.04);border:1px solid rgba(107,30,42,.12);border-radius:2px;">
+          <div style="font-family:var(--serif);font-size:22px;color:var(--burgundy2);" id="cnt-urg">2</div>
+          <div style="font-size:8px;color:var(--smoke);text-transform:uppercase;letter-spacing:1px;">Urgente</div>
+        </div>
+        <div style="text-align:center;padding:8px;background:rgba(184,147,90,.06);border:1px solid rgba(184,147,90,.2);border-radius:2px;">
+          <div style="font-family:var(--serif);font-size:22px;color:var(--gold2);" id="cnt-early">3</div>
+          <div style="font-size:8px;color:var(--smoke);text-transform:uppercase;letter-spacing:1px;">Temprana</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Nueva alerta personalizada</div>
+      <div class="fr"><label>Zona / Producto</label><input type="text" id="custom-alert-target" placeholder="Ej: Centro, Flor de Canela..."/></div>
+      <div class="g2" style="gap:8px;">
+        <div class="fr"><label>Umbral caída (%)</label><input type="number" id="custom-alert-thr" placeholder="20" min="1" max="100"/></div>
+        <div class="fr"><label>Canal</label><select class="inp" id="custom-alert-canal"><option>Todos</option><option>Restaurantes</option><option>Bares</option><option>Alojamientos</option></select></div>
+      </div>
+      <button class="btn btn-p" onclick="saveCustomAlert()">Guardar alerta</button>
+    </div>
+  </div>
+  <div class="card"><div class="card-title">Alertas activas</div><div id="alerts-full" style="margin-top:8px;"></div></div>
+</div>
+
+<!-- ══ MONTHLY ══ -->
+<div class="view" id="view-monthly">
+  <div class="view-title">Ventas <em>mensuales</em></div>
+  <div class="view-sub">Comparativa Ene–Jun 2023 · Por zona, referencia y canal</div>
+  <div class="tab-row">
+    <div class="tab active" onclick="stab('monthly','zona',this)">Por zona</div>
+    <div class="tab" onclick="stab('monthly','producto',this)">Por referencia</div>
+    <div class="tab" onclick="stab('monthly','canal',this)">Por canal</div>
+  </div>
+  <div class="tp active" id="monthly-zona">
+    <div class="card" style="margin-bottom:10px;"><div class="card-title">Facturación por zona (M€)</div><div id="monthly-zona-chart" style="margin-top:8px;"></div></div>
+    <div class="card"><div class="card-title">Detalle mensual por zona</div>
+      <table><thead><tr><th>Zona</th><th>Ene</th><th>Feb</th><th>Mar</th><th>Abr</th><th>May</th><th>Jun</th><th>Total H1</th><th>Δ% YoY</th></tr></thead>
+      <tbody id="monthly-zona-table"></tbody></table>
+    </div>
+  </div>
+  <div class="tp" id="monthly-producto">
+    <div class="card"><div class="card-title">Evolución top referencias (M€)</div>
+      <table><thead><tr><th>Vino</th><th>Ene</th><th>Feb</th><th>Mar</th><th>Abr</th><th>May</th><th>Jun</th><th>Δ% YoY</th></tr></thead>
+      <tbody id="monthly-product-table"></tbody></table>
+    </div>
+  </div>
+  <div class="tp" id="monthly-canal">
+    <div class="card"><div class="card-title">Evolución por canal (M€)</div>
+      <table><thead><tr><th>Canal</th><th>Ene</th><th>Feb</th><th>Mar</th><th>Abr</th><th>May</th><th>Jun</th><th>Δ% YoY</th></tr></thead>
+      <tbody id="monthly-canal-table"></tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PORTFOLIO ══ -->
+<div class="view" id="view-portfolio">
+  <div class="view-title">Análisis de <em>portafolio</em></div>
+  <div class="view-sub">Marcas, referencias y posicionamiento estratégico</div>
+  <div class="tab-row">
+    <div class="tab active" onclick="stab('portfolio','matrix',this)">Matriz BCG</div>
+    <div class="tab" onclick="stab('portfolio','detail',this)">Todas las referencias</div>
+    <div class="tab" onclick="stab('portfolio','mix',this)">Mix & precio</div>
+  </div>
+  <div class="tp active" id="portfolio-matrix">
+    <div class="g2" style="margin-bottom:10px;align-items:start;">
+      <div class="card">
+        <div class="card-title">Matriz crecimiento / participación</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;" id="bcg-matrix"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="card"><div class="card-title">Mix por categoría</div><div id="portfolio-cat-bars" style="margin-top:4px;"></div></div>
+        <div class="card"><div class="card-title">D.O. dominante</div><div id="portfolio-do-bars" style="margin-top:4px;"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="tp" id="portfolio-detail">
+    <div class="card"><div class="card-title">Todas las referencias activas</div>
+      <table style="margin-top:6px;"><thead><tr><th>Vino</th><th>Marca</th><th>Cat.</th><th>M€</th><th>Δ% YoY</th><th>€/bot</th><th>Estado</th></tr></thead>
+      <tbody id="portfolio-detail-table"></tbody></table>
+    </div>
+  </div>
+  <div class="tp" id="portfolio-mix">
+    <div class="g2">
+      <div class="card"><div class="card-title">Objetivo mix Premium → +2 puntos/año</div><div id="mix-progress" style="margin-top:8px;"></div></div>
+      <div class="card"><div class="card-title">Relación precio–volumen · r = −0,46</div>
+        <svg viewBox="0 0 300 160" style="width:100%;margin-top:6px;">
+          <line x1="30" y1="10" x2="30" y2="145" stroke="#D4C9A8" stroke-width="1"/>
+          <line x1="30" y1="145" x2="290" y2="145" stroke="#D4C9A8" stroke-width="1"/>
+          <line x1="35" y1="20" x2="285" y2="135" stroke="#B8935A" stroke-width="1.5" stroke-dasharray="5,3"/>
+          <circle cx="55" cy="22" r="4.5" fill="#6B1E2A" opacity=".85"/>
+          <circle cx="72" cy="35" r="4" fill="#6B1E2A" opacity=".8"/>
+          <circle cx="88" cy="48" r="4" fill="#8B2535" opacity=".8"/>
+          <circle cx="115" cy="72" r="4.5" fill="#8B2535" opacity=".8"/>
+          <circle cx="145" cy="85" r="4" fill="#A8303E" opacity=".8"/>
+          <circle cx="175" cy="95" r="5" fill="#B8935A" opacity=".8"/>
+          <circle cx="210" cy="108" r="4" fill="#9A7440" opacity=".8"/>
+          <circle cx="250" cy="120" r="5" fill="#7A5A28" opacity=".8"/>
+          <circle cx="278" cy="132" r="4" fill="#7A5A28" opacity=".8"/>
+          <text x="165" y="158" text-anchor="middle" fill="#9B8E7A" font-size="7" font-family="Raleway,sans-serif">Volumen →</text>
+          <text x="18" y="80" text-anchor="middle" fill="#9B8E7A" font-size="7" font-family="Raleway,sans-serif" transform="rotate(-90,18,80)">Precio €/bot →</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ GEOGRAPHY ══ -->
+<div class="view" id="view-geography">
+  <div class="view-title">Análisis <em>geográfico</em></div>
+  <div class="view-sub">Distribución territorial · Levante, Norte, Canarias, Andalucía, Centro</div>
+  <div class="g4" style="margin-bottom:12px;" id="geo-kpis"></div>
+  <div class="g2">
+    <div class="card"><div class="card-title">Mix Premium por zona</div><div id="geo-premium-bars" style="margin-top:6px;"></div></div>
+    <div class="card"><div class="card-title">Oportunidades de crecimiento</div><div id="geo-opportunities" style="margin-top:6px;"></div></div>
+  </div>
+</div>
+
+<!-- ══ CHANNELS ══ -->
+<div class="view" id="view-channels">
+  <div class="view-title">Canales <em>HORECA</em></div>
+  <div class="view-sub">Restaurantes · Bares · Alojamientos · Comercios · Ocio</div>
+  <div class="g4" style="margin-bottom:12px;" id="ch-kpis"></div>
+  <div class="g2">
+    <div class="card"><div class="card-title">Combinaciones zona × canal más fuertes</div>
+      <table style="margin-top:6px;"><thead><tr><th>Zona</th><th>Canal</th><th>M€</th><th>%</th></tr></thead>
+      <tbody id="ch-combos"></tbody></table>
+    </div>
+    <div class="card"><div class="card-title">Aceleración por canal</div><div id="ch-growth-bars" style="margin-top:6px;"></div></div>
+  </div>
+</div>
+
+<!-- ══ CLIENTS NEW ══ -->
+<div class="view" id="view-clients-new">
+  <div class="view-title">Nuevos <em>clientes</em></div>
+  <div class="view-sub">Captación · Mayo 2023 · Registro y seguimiento</div>
+  <div class="g4" style="margin-bottom:12px;">
+    <div class="kpi-card"><div class="card-title">Nuevos este mes</div><div class="kv up" id="nc-count">47</div></div>
+    <div class="kpi-card"><div class="card-title">Nuevos YTD</div><div class="kv">218</div></div>
+    <div class="kpi-card"><div class="card-title">Canal principal</div><div style="font-family:var(--serif);font-size:16px;margin:4px 0;color:var(--ink);">Restaurantes</div></div>
+    <div class="kpi-card" style="border-top-color:#5A8A4A;"><div class="card-title">Zona con más captación</div><div style="font-family:var(--serif);font-size:16px;margin:4px 0;color:#3A6A2A;">Canarias</div></div>
+  </div>
+  <div class="g2">
+    <div class="card"><div class="card-title">Clientes registrados</div><div id="nc-list" style="margin-top:8px;"></div></div>
+    <div class="card"><div class="card-title">Registrar nuevo cliente</div>
+      <div class="fr"><label>Nombre</label><input type="text" id="nc-name" placeholder="Restaurante, Hotel..."/></div>
+      <div class="g2" style="gap:8px;">
+        <div class="fr"><label>Zona</label><select class="inp" id="nc-zona"><option>Levante</option><option>Norte</option><option>Canarias</option><option>Andalucía</option><option>Centro</option></select></div>
+        <div class="fr"><label>Canal</label><select class="inp" id="nc-canal"><option>Restaurantes</option><option>Bares</option><option>Alojamientos</option><option>Comercios</option><option>Ocio</option></select></div>
+      </div>
+      <div class="fr"><label>Referencias de interés</label><input type="text" id="nc-prod" placeholder="Cruz de Ónix, Piel de Jade..."/></div>
+      <div class="fr"><label>Notas</label><textarea id="nc-notes" placeholder="Contexto de captación..."></textarea></div>
+      <button class="btn btn-p" onclick="addClient()">Registrar cliente</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CLIENTS INACTIVE ══ -->
+<div class="view" id="view-clients-inactive">
+  <div class="view-title">Clientes <em>inactivos</em></div>
+  <div class="view-sub">Más de 60 días sin pedido · Acción comercial urgente</div>
+  <div class="g4" style="margin-bottom:12px;">
+    <div class="kpi-card" style="border-top-color:var(--burgundy);"><div class="card-title">Inactivos +60 días</div><div class="kv down">183</div><div class="ks">9,2% de la base activa</div></div>
+    <div class="kpi-card" style="border-top-color:var(--burgundy2);"><div class="card-title">Inactivos +90 días</div><div class="kv warn">94</div><div class="ks">Riesgo alto de pérdida</div></div>
+    <div class="kpi-card" style="border-top-color:var(--burgundy);"><div class="card-title">Facturación en riesgo</div><div class="kv down">0,84 M€</div><div class="ks">Estimado anualizado</div></div>
+    <div class="kpi-card" style="border-top-color:var(--gold);"><div class="card-title">Zona más afectada</div><div style="font-family:var(--serif);font-size:18px;color:var(--gold2);margin:4px 0;">Centro</div><div class="ks">34% de sus clientes</div></div>
+  </div>
+  <div class="card"><div class="card-title">Prioritarios para reactivación</div><div id="inactive-list" style="margin-top:8px;"></div></div>
+</div>
+
+<!-- ══ ACTION PLAN ══ -->
+<div class="view" id="view-action-plan">
+  <div class="view-title">Plan de <em>acción</em></div>
+  <div class="view-sub">Julio · Agosto · Septiembre 2023 · Revisión trimestral obligatoria</div>
+  <div class="g3" style="margin-bottom:14px;">
+    <div class="card" style="border-top:3px solid var(--burgundy);">
+      <div class="card-title">Mes 1 · Julio</div>
+      <div style="font-family:var(--body);font-size:11px;color:var(--smoke);">Activar palancas de captación y diagnóstico de alarmas</div>
+    </div>
+    <div class="card" style="border-top:3px solid var(--gold);">
+      <div class="card-title">Mes 2 · Agosto</div>
+      <div style="font-family:var(--body);font-size:11px;color:var(--smoke);">Ejecutar acciones comerciales y medir primeros resultados</div>
+    </div>
+    <div class="card" style="border-top:3px solid #5A8A4A;">
+      <div class="card-title">Mes 3 · Septiembre</div>
+      <div style="font-family:var(--body);font-size:11px;color:var(--smoke);">Revisión profunda y ajuste del plan para Q4</div>
+    </div>
+  </div>
+  <div id="action-items"></div>
+  <div style="display:flex;gap:8px;margin-top:10px;">
+    <button class="btn btn-p" onclick="openModal('add-action')">+ Nueva acción</button>
+    <button class="btn" onclick="toast('Plan exportado')">Exportar plan</button>
+  </div>
+</div>
+
+<!-- ══ KPIs ══ -->
+<div class="view" id="view-kpis">
+  <div class="view-title">KPIs <em>estratégicos</em></div>
+  <div class="view-sub">Horizonte julio–diciembre 2023 · Revisión mensual y trimestral profunda</div>
+  <div class="g2" style="margin-bottom:12px;" id="kpi-cards"></div>
+  <div class="card">
+    <div class="card-title">Calendario de revisión</div>
+    <table style="margin-top:8px;">
+      <thead><tr><th>Período</th><th>Tipo</th><th>KPIs</th><th>Responsable</th><th>Formato</th></tr></thead>
+      <tbody>
+        <tr><td>Julio 2023</td><td><span class="badge bx">Mensual</span></td><td>KPI 1, 3, 5</td><td>Dirección Comercial</td><td>Dashboard · 30 min</td></tr>
+        <tr><td>Agosto 2023</td><td><span class="badge bx">Mensual</span></td><td>KPI 1, 2, 4, 5</td><td>Dirección Comercial</td><td>Dashboard · 30 min</td></tr>
+        <tr><td>Septiembre 2023</td><td><span class="badge by">Trimestral</span></td><td>Todos (1–6)</td><td>Dirección + Comerciales</td><td>Reunión 2h + informe</td></tr>
+        <tr><td>Diciembre 2023</td><td><span class="badge bg">Semestral</span></td><td>Todos + Cierre de año</td><td>Dirección General</td><td>Presentación ejecutiva</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══ DATA MANAGER ══ -->
+<div class="view" id="view-datamanager">
+  <div class="view-title">Gestor de <em>datos</em></div>
+  <div class="view-sub">Edita los datos directamente. Los cambios se reflejan en todo el dashboard al pulsar "Aplicar cambios".</div>
+  <div class="dm-toolbar">
+    <div id="sheet-tabs" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+    <div class="dm-stats" id="dm-stats"></div>
+    <div style="display:flex;gap:6px;margin-left:auto;">
+      <button class="btn btn-p" onclick="applyDataChanges()">▶ Aplicar cambios</button>
+      <button class="btn btn-g" onclick="exportXLSX()">↓ Exportar XLSX</button>
+      <button class="btn" onclick="importCSV()">↑ Importar CSV</button>
+      <input type="file" id="csv-file" accept=".csv" style="display:none;" onchange="handleCSVImport(event)"/>
+    </div>
+  </div>
+  <div id="dm-table-wrap" style="overflow:auto;max-height:calc(100vh - 230px);border:1px solid var(--border);border-radius:2px;background:var(--white);">
+    <table class="editable-table" id="dm-table">
+      <thead id="dm-thead"></thead>
+      <tbody id="dm-tbody"></tbody>
+    </table>
+  </div>
+  <div style="display:flex;gap:6px;margin-top:8px;align-items:center;">
+    <button class="btn" onclick="addRow()">+ Añadir fila</button>
+    <button class="btn" onclick="deleteSelected()" id="del-btn" style="display:none;color:var(--burgundy);">✕ Eliminar seleccionadas</button>
+    <span style="font-size:9px;color:var(--smoke);margin-left:4px;font-family:var(--sans);text-transform:uppercase;letter-spacing:1px;" id="dm-hint"></span>
+  </div>
+</div>
+
+<!-- ══ INTEGRATIONS ══ -->
+<div class="view" id="view-integrations">
+  <div class="view-title"><em>Integraciones</em></div>
+  <div class="view-sub">ERP · CRM · Datos de ventas · Flujo automatizado centralizado</div>
+  <div class="g2" style="margin-bottom:12px;">
+    <div>
+      <div class="conn-card">
+        <div style="flex:1;"><div style="font-family:var(--body);font-size:12px;font-weight:500;color:var(--ink);">ERP — SAP Business One</div><div style="font-size:10px;color:var(--smoke);margin-top:2px;">Sync. hace 14 min · Facturas + stock + pedidos</div></div>
+        <span class="badge bg">Conectado</span>
+      </div>
+      <div class="conn-card">
+        <div style="flex:1;"><div style="font-family:var(--body);font-size:12px;font-weight:500;color:var(--ink);">CRM — Salesforce</div><div style="font-size:10px;color:var(--smoke);margin-top:2px;">Sync. hace 14 min · Clientes + oportunidades</div></div>
+        <span class="badge bg">Conectado</span>
+      </div>
+      <div class="conn-card">
+        <div style="flex:1;"><div style="font-family:var(--body);font-size:12px;font-weight:500;color:var(--ink);">Datos de ventas — BI interno</div><div style="font-size:10px;color:var(--smoke);margin-top:2px;">Parcial · Faltan datos jun · Próx. sync 22:00h</div></div>
+        <span class="badge by" style="cursor:pointer;" onclick="simulateSync()">Sincronizando</span>
+      </div>
+      <div class="conn-card">
+        <div style="flex:1;"><div style="font-family:var(--body);font-size:12px;font-weight:500;color:var(--ink);">CSV / Excel manual</div><div style="font-size:10px;color:var(--smoke);margin-top:2px;">Gestor de datos integrado en el dashboard</div></div>
+        <button class="btn btn-p" onclick="show('datamanager',document.querySelector('[onclick*=datamanager]'))">Abrir gestor</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Log de sincronización</div>
+      <table style="margin-top:8px;">
+        <thead><tr><th>Hora</th><th>Fuente</th><th>Registros</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td>09:46</td><td>ERP</td><td>1.284</td><td><span class="badge bg">OK</span></td></tr>
+          <tr><td>09:46</td><td>CRM</td><td>3.421</td><td><span class="badge bg">OK</span></td></tr>
+          <tr><td>09:46</td><td>Ventas BI</td><td>892</td><td><span class="badge by">Parcial</span></td></tr>
+          <tr><td>08:00</td><td>ERP</td><td>1.271</td><td><span class="badge bg">OK</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+</div><!-- /main -->
+</div><!-- /app -->
+
+<!-- MODAL -->
+<div class="modal-bg" id="modal-add-action">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;border-bottom:1px solid var(--border);padding-bottom:10px;">
+      <div style="font-family:var(--serif);font-size:16px;color:var(--ink);">Nueva <em>acción del plan</em></div>
+      <button style="background:none;border:none;color:var(--smoke);cursor:pointer;font-size:14px;" onclick="closeModal()">✕</button>
+    </div>
+    <div class="fr"><label>Título de la acción</label><input type="text" id="m-title" placeholder="Descripción breve..."/></div>
+    <div class="g2" style="gap:8px;">
+      <div class="fr"><label>Mes de inicio</label><select class="inp" id="m-month"><option>Julio</option><option>Agosto</option><option>Septiembre</option></select></div>
+      <div class="fr"><label>Área</label><select class="inp" id="m-area"><option>Geografía</option><option>Portafolio</option><option>Producto</option><option>Canal</option><option>Clientes</option></select></div>
+    </div>
+    <div class="fr"><label>Descripción y táctica</label><textarea id="m-desc" placeholder="Detalla la acción, quién la ejecuta y cómo..."></textarea></div>
+    <div class="fr"><label>KPI asociado</label><input type="text" id="m-kpi" placeholder="Ej: % ventas zona X mensual"/></div>
+    <div class="fr"><label>Objetivo numérico</label><input type="text" id="m-obj" placeholder="Ej: +20% en 6 meses"/></div>
+    <div style="display:flex;gap:8px;margin-top:6px;">
+      <button class="btn btn-p" onclick="saveAction()">Guardar acción</button>
+      <button class="btn" onclick="closeModal()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ══ DATASET ══════════════════════════════════════════════
+const DB = {
+  ventas_zona:[
+    {zona:'Levante',ene:1.10,feb:1.18,mar:1.40,abr:1.35,may:1.50,jun:1.43,yoy:11.5,premium_pct:28},
+    {zona:'Norte',ene:0.41,feb:0.43,mar:0.52,abr:0.50,may:0.58,jun:0.55,yoy:15.2,premium_pct:61},
+    {zona:'Canarias',ene:0.28,feb:0.30,mar:0.35,abr:0.32,may:0.41,jun:0.38,yoy:24.4,premium_pct:31},
+    {zona:'Andalucía',ene:0.27,feb:0.28,mar:0.33,abr:0.31,may:0.38,jun:0.36,yoy:14.0,premium_pct:28},
+    {zona:'Centro',ene:0.20,feb:0.21,mar:0.23,abr:0.22,may:0.27,jun:0.25,yoy:3.8,premium_pct:55},
+  ],
+  ventas_canal:[
+    {canal:'Restaurantes',ene:0.76,feb:0.82,mar:1.02,abr:0.95,may:1.12,jun:1.05,yoy:14.6},
+    {canal:'Bares y Cafeterías',ene:0.36,feb:0.38,mar:0.47,abr:0.44,may:0.52,jun:0.49,yoy:14.4},
+    {canal:'Alojamientos',ene:0.28,feb:0.30,mar:0.38,abr:0.35,may:0.42,jun:0.39,yoy:10.6},
+    {canal:'Comercios',ene:0.18,feb:0.19,mar:0.22,abr:0.20,may:0.24,jun:0.22,yoy:2.7},
+    {canal:'Ocio',ene:0.08,feb:0.09,mar:0.11,abr:0.10,may:0.13,jun:0.12,yoy:23.1},
+    {canal:'Rest. Social',ene:0.03,feb:0.03,mar:0.04,abr:0.03,may:0.04,jun:0.03,yoy:24.5},
+  ],
+  productos:[
+    {nombre:'Cruz de Ónix classic',marca:'Flor de Lis',categoria:'Premium',total:2.27,yoy:13.1,precio:4.20,bcg:'Estrella'},
+    {nombre:'CUV. Ágata ST. 6EMe',marca:'Ágata',categoria:'Estándar',total:0.93,yoy:8.4,precio:2.10,bcg:'Vaca'},
+    {nombre:'Piel de Jade reserva',marca:'Piel de Jade',categoria:'Premium',total:0.76,yoy:24.5,precio:5.20,bcg:'Estrella'},
+    {nombre:'Ámbar B',marca:'Ámbar',categoria:'Estándar',total:0.67,yoy:5.1,precio:2.80,bcg:'Vaca'},
+    {nombre:'Piel de Jade LARGA MACERAC.',marca:'Piel de Jade',categoria:'Premium',total:0.66,yoy:8.2,precio:5.74,bcg:'Vaca'},
+    {nombre:'Pearl',marca:'Pearl',categoria:'Estándar',total:0.67,yoy:35.6,precio:3.10,bcg:'Interrogante'},
+    {nombre:'Señorío de Brunel',marca:'Brunel',categoria:'Estándar',total:0.44,yoy:62.4,precio:2.90,bcg:'Estrella'},
+    {nombre:'Flor de Canela CABERNET',marca:'Flor de Canela',categoria:'Estándar',total:0.21,yoy:-25.4,precio:5.74,bcg:'Perro'},
+    {nombre:'Pazo Lea Cabernet',marca:'Pazo Lea',categoria:'Estándar',total:0.25,yoy:-10.6,precio:4.80,bcg:'Perro'},
+    {nombre:'Pazo Amatista R.97',marca:'Amatista',categoria:'Estándar',total:0.18,yoy:-0.7,precio:3.90,bcg:'Perro'},
+  ],
+  kpis:[
+    {id:1,nombre:'Crecimiento facturación total',actual:13.4,objetivo:15.0,unidad:'%',accion:'R1,R2,R4'},
+    {id:2,nombre:'Mix Premium sobre total',actual:36.9,objetivo:40.0,unidad:'%',accion:'R2,R3'},
+    {id:3,nombre:'Crecimiento Centro + Andalucía',actual:6.7,objetivo:15.0,unidad:'%',accion:'R1'},
+    {id:4,nombre:'Ventas Alojamientos Canarias (K€)',actual:373,objetivo:522,unidad:'K€',accion:'R4'},
+    {id:5,nombre:'Clientes reactivados (%)',actual:0,objetivo:40,unidad:'%',accion:'R5'},
+    {id:6,nombre:'Precio medio realizado (€)',actual:2.71,objetivo:2.90,unidad:'€',accion:'Upsell Premium'},
+  ],
+  acciones:[
+    {id:'R1',titulo:'Diversificar geografía: activar Centro y Andalucía',mes:'Jul–Ago',area:'Geografía',desc:'Centro solo aporta 7,4% con mix Premium del 55%. Asignar comercial dedicado con objetivo +30% en 12 meses.',kpi:'% ventas Centro/Andalucía mensual',objetivo:'+30% en 12 meses',nivel:'burgundy'},
+    {id:'R2',titulo:'Blindar el segmento Premium en Norte',mes:'Jul–Sep',area:'Portafolio',desc:'Norte 61% Premium pero solo 19,4% del total. Upsell referencias Estratégico con clientes actuales.',kpi:'Ratio Premium/Estándar Norte',objetivo:'Premium Norte → 65%',nivel:'gold'},
+    {id:'R3',titulo:'Diagnóstico urgente: Flor de Canela CABERNET',mes:'Julio',area:'Referencia',desc:'Caída del −25,4% en referencia de 5,74€/bot. Visitas a los 10 principales clientes que dejaron de pedir.',kpi:'Variación mensual Flor de Canela CAB',objetivo:'Recuperar a <−10% en 3 meses',nivel:'burgundy'},
+    {id:'R4',titulo:'Capitalizar Canarias: acuerdos con alojamientos',mes:'Ago–Sep',area:'Canal',desc:'373K€ en alojamientos vs 757K€ en restaurantes. Propuesta de carta de vinos exclusiva a 5 cadenas hoteleras.',kpi:'Ventas Alojamientos Canarias',objetivo:'+40% en 6 meses',nivel:'green'},
+    {id:'R5',titulo:'Reactivar 94 clientes inactivos +90 días',mes:'Jul–Ago',area:'Clientes',desc:'Campaña de reactivación con visita personal y propuesta adaptada al historial de cada cliente.',kpi:'% clientes reactivados',objetivo:'40% reactivados en 8 semanas',nivel:'gold'},
+  ],
+  mensual_kpis:[
+    {mes:'Enero',factura:0.86,delta_f:2.1,botellas:315,delta_b:6.3,precio:2.73,delta_p:-1.2,alertas:2},
+    {mes:'Febrero',factura:0.96,delta_f:3.8,botellas:350,delta_b:7.1,precio:2.74,delta_p:-0.9,alertas:1},
+    {mes:'Marzo',factura:1.23,delta_f:7.2,botellas:440,delta_b:11.4,precio:2.80,delta_p:0.3,alertas:1},
+    {mes:'Abril',factura:1.18,delta_f:6.5,botellas:430,delta_b:9.8,precio:2.74,delta_p:-0.7,alertas:2},
+    {mes:'Mayo',factura:1.38,delta_f:9.5,botellas:510,delta_b:14.2,precio:2.71,delta_p:-4.1,alertas:3},
+    {mes:'Junio',factura:1.31,delta_f:8.9,botellas:480,delta_b:12.8,precio:2.73,delta_p:-2.1,alertas:2},
+  ],
+  clientes_nuevos:[
+    {nombre:'Hotel Canarias Sun',zona:'Canarias',canal:'Alojamientos',fecha:'29 May'},
+    {nombre:'Bar El Levante',zona:'Levante',canal:'Bares',fecha:'27 May'},
+    {nombre:'Restaurante Casa Norte',zona:'Norte',canal:'Restaurantes',fecha:'25 May'},
+    {nombre:'Bodeguita Centro',zona:'Centro',canal:'Comercios',fecha:'22 May'},
+  ],
+  clientes_inactivos:[
+    {nombre:'Restaurante La Rioja',zona:'Norte',dias:112,valor:'42K€'},
+    {nombre:'Hotel Costa Verde',zona:'Andalucía',dias:98,valor:'28K€'},
+    {nombre:'Bar Las Palmas',zona:'Canarias',dias:95,valor:'18K€'},
+    {nombre:'Vinoteca Centro Madrid',zona:'Centro',dias:91,valor:'15K€'},
+    {nombre:'Restaurante Ándaluz',zona:'Andalucía',dias:88,valor:'33K€'},
+    {nombre:'Cafetería La Marina',zona:'Levante',dias:76,valor:'12K€'},
+  ],
+};
+
+const SHEETS={
+  ventas_zona:{label:'Ventas Zona',key:'ventas_zona',cols:['zona','ene','feb','mar','abr','may','jun','yoy','premium_pct'],labels:['Zona','Ene (M€)','Feb','Mar','Abr','May','Jun','Δ% YoY','% Premium'],types:['text','num','num','num','num','num','num','num','num']},
+  ventas_canal:{label:'Ventas Canal',key:'ventas_canal',cols:['canal','ene','feb','mar','abr','may','jun','yoy'],labels:['Canal','Ene','Feb','Mar','Abr','May','Jun','Δ% YoY'],types:['text','num','num','num','num','num','num','num']},
+  productos:{label:'Productos',key:'productos',cols:['nombre','marca','categoria','total','yoy','precio','bcg'],labels:['Vino','Marca','Cat.','Total M€','Δ% YoY','€/bot','BCG'],types:['text','text','text','num','num','num','text']},
+  kpis:{label:'KPIs',key:'kpis',cols:['id','nombre','actual','objetivo','unidad','accion'],labels:['ID','Nombre KPI','Actual','Objetivo','Unidad','Acción'],types:['text','text','num','num','text','text']},
+  mensual_kpis:{label:'KPIs Mensuales',key:'mensual_kpis',cols:['mes','factura','delta_f','botellas','delta_b','precio','delta_p','alertas'],labels:['Mes','Factura M€','Δ% Fact.','Botellas K','Δ% Bot.','Precio €','Δ% Precio','Alertas'],types:['text','num','num','num','num','num','num','num']},
+  clientes_inactivos:{label:'Clientes Inactivos',key:'clientes_inactivos',cols:['nombre','zona','dias','valor'],labels:['Cliente','Zona','Días','Valor'],types:['text','text','num','text']},
+  clientes_nuevos:{label:'Clientes Nuevos',key:'clientes_nuevos',cols:['nombre','zona','canal','fecha'],labels:['Nombre','Zona','Canal','Fecha'],types:['text','text','text','text']},
+};
+
+const MONTHS=['ene','feb','mar','abr','may','jun'];
+const ZONE_COLORS=['#6B1E2A','#8B2535','#9A7440','#A8303E','#B8935A'];
+const CANAL_COLORS=['#6B1E2A','#8B2535','#9A7440','#A8303E','#5A8A4A','#7A5A28'];
+
+let currentSheet='ventas_zona',changedRows=new Set(),selectedRows=new Set();
+let threshold=20,currentMonth=4;
+
+function show(id,el){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('view-'+id).classList.add('active');
+  if(el)el.classList.add('active');
+  if(id==='datamanager')renderDMSheet(currentSheet);
+}
+function stab(view,panel,el){
+  document.querySelectorAll('#view-'+view+' .tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('#view-'+view+' .tp').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById(view+'-'+panel).classList.add('active');
+}
+function openModal(id){document.getElementById('modal-'+id).classList.add('open');}
+function closeModal(){document.querySelectorAll('.modal-bg').forEach(m=>m.classList.remove('open'));}
+
+function setThr(v,el){
+  threshold=v;
+  document.querySelectorAll('.thr-pill').forEach(p=>p.classList.remove('t15','t20','t30'));
+  document.querySelectorAll('[data-v="'+v+'"]').forEach(p=>p.classList.add('t'+v));
+  document.getElementById('alert-sub').textContent='Detección automática de desviaciones · Umbral activo: '+v+'%';
+  document.getElementById('ov-sub').textContent=monthLabel(currentMonth)+' · Umbral de alerta activo: '+v+'%';
+  renderAlerts();
+  toast('Umbral actualizado a '+v+'%');
+}
+function monthLabel(i){return['Enero','Febrero','Marzo','Abril','Mayo','Junio'][i]+' 2023';}
+function updateMonth(){
+  currentMonth=+document.getElementById('selMonth').value;
+  const d=DB.mensual_kpis[currentMonth];
+  document.getElementById('ov-f').textContent=d.factura.toFixed(2)+' M€';
+  document.getElementById('ov-fd').textContent=(d.delta_f>0?'▲ +':'▼ ')+d.delta_f+'% vs mismo mes 2022';
+  document.getElementById('ov-fd').className='kd '+(d.delta_f>0?'up':'down');
+  document.getElementById('ov-b').textContent=d.botellas+' K';
+  document.getElementById('ov-bd').textContent=(d.delta_b>0?'▲ +':'▼ ')+d.delta_b+'%';
+  document.getElementById('ov-bd').className='kd '+(d.delta_b>0?'up':'down');
+  document.getElementById('ov-p').textContent=d.precio.toFixed(2)+' €';
+  document.getElementById('ov-pd').textContent=(d.delta_p>0?'▲ +':'▼ ')+d.delta_p+'% — vigilar mix';
+  document.getElementById('ov-pd').className='kd '+(d.delta_p>0?'up':'down');
+  document.getElementById('ov-a').textContent=d.alertas;
+  document.getElementById('ov-mes-lbl').textContent=monthLabel(currentMonth);
+  document.getElementById('ov-sub').textContent=monthLabel(currentMonth)+' · Umbral de alerta activo: '+threshold+'%';
+  renderZonaBars();renderCanalBars();renderAlerts();
+}
+
+function barHtml(label,pct,val,color,lbl_w='88px'){
+  return`<div class="bar-row"><div class="bar-lbl" style="min-width:${lbl_w}">${label}</div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(pct,100).toFixed(1)}%;background:${color};">${pct.toFixed(1)}%</div></div><div class="bar-val">${val}</div></div>`;
+}
+function renderZonaBars(){
+  const m=MONTHS[currentMonth];
+  const total=DB.ventas_zona.reduce((s,z)=>s+z[m],0);
+  document.getElementById('ov-zona-bars').innerHTML=DB.ventas_zona.map((z,i)=>barHtml(z.zona,z[m]/total*100,z[m].toFixed(2)+'M€',ZONE_COLORS[i])).join('');
+}
+function renderCanalBars(){
+  const m=MONTHS[currentMonth];
+  const total=DB.ventas_canal.reduce((s,c)=>s+c[m],0);
+  document.getElementById('ov-canal-bars').innerHTML=DB.ventas_canal.slice(0,5).map((c,i)=>barHtml(c.canal,c[m]/total*100,c[m].toFixed(2)+'M€',CANAL_COLORS[i],'100px')).join('');
+}
+function renderTopProducts(){
+  document.getElementById('ov-products').innerHTML=DB.productos.slice(0,5).map(p=>`<tr><td class="tb">${p.nombre}</td><td>${p.total}</td><td class="${p.yoy>0?'up':'down'}">${p.yoy>0?'+':''}${p.yoy}%</td></tr>`).join('');
+}
+function buildAlerts(){
+  const a=[];
+  DB.productos.forEach(p=>{
+    if(p.yoy<-threshold)a.push({level:'red',title:p.nombre+' — caída crítica',detail:'Caída del '+p.yoy+'% YoY · Precio: '+p.precio+'€/bot',badge:'Crítico'});
+    else if(p.yoy<-(threshold*0.5))a.push({level:'yellow',title:p.nombre+' — en declive',detail:'−'+Math.abs(p.yoy)+'% YoY',badge:'Atención'});
+  });
+  DB.ventas_zona.forEach(z=>{if(z.yoy<5)a.push({level:'yellow',title:z.zona+' — crecimiento bajo',detail:'+'+z.yoy+'% YoY · Media: +13,4%',badge:'Atención'});});
+  const best=DB.ventas_zona.reduce((a,b)=>b.yoy>a.yoy?b:a);
+  a.push({level:'green',title:best.zona+' lidera la aceleración',detail:'+'+best.yoy+'% YoY · Mayor oportunidad geográfica',badge:'Positivo'});
+  return a;
+}
+function renderAlerts(){
+  const alerts=buildAlerts();
+  const activeCount=alerts.filter(a=>a.level!=='green').length;
+  document.getElementById('alert-count-badge').textContent=activeCount;
+  document.getElementById('ov-a').textContent=activeCount;
+  const html=alerts.map(a=>`<div class="alert-bar ${a.level}"><div style="flex:1;"><div style="font-family:var(--sans);font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--ink);">${a.title} <span class="badge ${a.level==='red'?'br':a.level==='yellow'?'by':'bg'}" style="margin-left:4px;">${a.badge}</span></div><div style="font-family:var(--body);font-size:10px;color:var(--smoke);margin-top:2px;">${a.detail}</div></div><button class="btn" style="font-size:9px;padding:3px 8px;" onclick="toast('Acción registrada')">Actuar</button></div>`).join('');
+  const preview=document.getElementById('ov-alerts-preview');
+  if(preview)preview.innerHTML=alerts.slice(0,3).map(a=>`<div class="alert-bar ${a.level}" style="margin-bottom:5px;"><div style="flex:1;font-family:var(--sans);font-size:9px;color:var(--ink);font-weight:600;text-transform:uppercase;letter-spacing:1px;">${a.title}<br/><span style="font-family:var(--body);font-size:10px;color:var(--smoke);font-weight:400;text-transform:none;letter-spacing:0;">${a.detail}</span></div></div>`).join('');
+  const full=document.getElementById('alerts-full');
+  if(full)full.innerHTML=html;
+}
+function renderMonthlyZona(){
+  const el=document.getElementById('monthly-zona-table');
+  if(el)el.innerHTML=DB.ventas_zona.map((z,i)=>{const total=(z.ene+z.feb+z.mar+z.abr+z.may+z.jun).toFixed(2);return`<tr><td class="tb">${z.zona}</td><td>${z.ene}</td><td>${z.feb}</td><td>${z.mar}</td><td>${z.abr}</td><td class="tb" style="color:${ZONE_COLORS[i]}">${z.may}</td><td>${z.jun}</td><td>${total}M€</td><td class="${z.yoy<5?'warn':z.yoy>15?'up':'up'}">${z.yoy>0?'+':''}${z.yoy}%</td></tr>`;}).join('');
+  const chartEl=document.getElementById('monthly-zona-chart');
+  if(chartEl){const maxV=Math.max(...DB.ventas_zona.map(z=>z.may));chartEl.innerHTML=DB.ventas_zona.map((z,i)=>barHtml(z.zona,z.may/maxV*85,z.may+'M€',ZONE_COLORS[i])).join('');}
+}
+function renderMonthlyProductos(){
+  const el=document.getElementById('monthly-product-table');
+  if(el)el.innerHTML=DB.productos.slice(0,6).map(p=>{const v=(p.total/6).toFixed(2);return`<tr><td class="tb">${p.nombre}</td><td>${v}</td><td>${v}</td><td>${v}</td><td>${v}</td><td class="tb">${v}</td><td>${v}</td><td class="${p.yoy>0?'up':'down'}">${p.yoy>0?'+':''}${p.yoy}%</td></tr>`;}).join('');
+}
+function renderMonthlyCanal(){
+  const el=document.getElementById('monthly-canal-table');
+  if(el)el.innerHTML=DB.ventas_canal.map(c=>`<tr><td class="tb">${c.canal}</td><td>${c.ene}</td><td>${c.feb}</td><td>${c.mar}</td><td>${c.abr}</td><td class="tb">${c.may}</td><td>${c.jun}</td><td class="${c.yoy>10?'up':c.yoy<5?'warn':'up'}">${c.yoy>0?'+':''}${c.yoy}%</td></tr>`).join('');
+}
+function renderPortfolio(){
+  const cats={Estrella:[],Vaca:[],Interrogante:[],Perro:[]};
+  DB.productos.forEach(p=>(cats[p.bcg]||=[]).push(p.nombre));
+  const bcgEl=document.getElementById('bcg-matrix');
+  if(bcgEl)bcgEl.innerHTML=[['Estrellas',cats.Estrella,'rgba(74,122,58,.1)','rgba(74,122,58,.3)','#3A6A2A'],['Interrogantes',cats.Interrogante,'rgba(30,70,120,.07)','rgba(30,70,120,.2)','#1E4678'],['Vacas',cats.Vaca,'rgba(184,147,90,.1)','rgba(184,147,90,.25)','var(--gold2)'],['Perros',cats.Perro,'rgba(107,30,42,.1)','rgba(107,30,42,.25)','var(--burgundy)']].map(([lbl,items,bg,border,color])=>`<div style="background:${bg};border:1px solid ${border};border-radius:2px;padding:10px;min-height:90px;"><div style="font-family:var(--sans);font-size:8px;color:${color};text-transform:uppercase;letter-spacing:2px;margin-bottom:6px;">${lbl}</div><div style="font-family:var(--body);font-size:11px;line-height:1.7;color:var(--ink3);">${(items||[]).map(n=>'• '+n).join('<br>')}</div></div>`).join('');
+  const catMap={Premium:0,Estándar:0,Estratégico:0};
+  DB.productos.forEach(p=>{catMap[p.categoria]=(catMap[p.categoria]||0)+p.total;});
+  const catTotal=Object.values(catMap).reduce((a,b)=>a+b,0);
+  const catEl=document.getElementById('portfolio-cat-bars');
+  if(catEl)catEl.innerHTML=Object.entries(catMap).map(([k,v],i)=>barHtml(k,v/catTotal*100,v.toFixed(2)+'M€',['#6B1E2A','#8B2535','#B8935A'][i],'80px')).join('');
+  const doEl=document.getElementById('portfolio-do-bars');
+  if(doEl)doEl.innerHTML=[['D.O. Rioja',57.7,'7,50M€'],['D.O. Rueda',26.0,'3,38M€'],['Ribera Duero',10.0,'1,30M€'],['Otras D.O.',6.3,'0,82M€']].map(([k,p,v])=>barHtml(k,p,v,'#6B1E2A','80px')).join('');
+  const detEl=document.getElementById('portfolio-detail-table');
+  if(detEl)detEl.innerHTML=DB.productos.map(p=>`<tr><td class="tb">${p.nombre}</td><td>${p.marca}</td><td>${p.categoria}</td><td>${p.total}</td><td class="${p.yoy>0?'up':'down'}">${p.yoy>0?'+':''}${p.yoy}%</td><td>${p.precio}€</td><td><span class="badge ${p.bcg==='Estrella'?'bg':p.bcg==='Vaca'?'by':p.bcg==='Interrogante'?'bb':'br'}">${p.bcg}</span></td></tr>`).join('');
+  const mixEl=document.getElementById('mix-progress');
+  const prem=DB.kpis.find(k=>k.id===2);
+  if(mixEl&&prem)mixEl.innerHTML=`<div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span style="font-family:var(--sans);font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--smoke);">Premium actual</span><span style="font-family:var(--serif);font-size:16px;color:var(--burgundy);">${prem.actual}%</span></div><div class="progress"><div class="progress-fill" style="width:${prem.actual/prem.objetivo*100}%;background:var(--burgundy);"></div></div><div style="display:flex;justify-content:space-between;margin-top:10px;margin-bottom:4px;"><span style="font-family:var(--sans);font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--smoke);">Objetivo 12 meses</span><span style="font-family:var(--serif);font-size:16px;color:#3A6A2A;">${prem.objetivo}%</span></div><div class="progress"><div class="progress-fill" style="width:100%;background:#5A8A4A;"></div></div><div style="font-family:var(--body);font-size:10px;color:var(--smoke);margin-top:10px;font-style:italic;">+1 punto de mix Premium ≈ 130K€ adicionales sin incremento de volumen.</div>`;
+}
+function renderGeography(){
+  const el=document.getElementById('geo-kpis');
+  if(el)el.innerHTML=DB.ventas_zona.map((z,i)=>`<div class="kpi-card" style="border-top-color:${ZONE_COLORS[i]};"><div class="card-title">${z.zona}</div><div class="kv" style="font-size:18px;">${(z.ene+z.feb+z.mar+z.abr+z.may+z.jun).toFixed(2)} M€</div><div class="kd ${z.yoy<5?'warn':'up'}">▲ ${z.yoy>0?'+':''}${z.yoy}% YoY</div></div>`).join('');
+  const premEl=document.getElementById('geo-premium-bars');
+  if(premEl){const sorted=[...DB.ventas_zona].sort((a,b)=>b.premium_pct-a.premium_pct);premEl.innerHTML=sorted.map(z=>barHtml(z.zona,z.premium_pct,z.premium_pct+'%',z.premium_pct>50?'#3A6A2A':z.premium_pct>30?'var(--gold2)':'#8B2535')).join('');}
+  const oppEl=document.getElementById('geo-opportunities');
+  if(oppEl)oppEl.innerHTML=`<div class="card-success" style="padding:9px;margin-bottom:7px;border-radius:2px;background:rgba(74,122,58,.06);border:1px solid rgba(74,122,58,.2);border-left:3px solid #5A8A4A;"><div style="font-family:var(--sans);font-size:9px;text-transform:uppercase;letter-spacing:1px;color:#3A6A2A;font-weight:600;">Canarias × Alojamientos</div><div style="font-family:var(--body);font-size:10px;color:var(--smoke);margin-top:3px;">373K€ actuales. Potencial hotelero: +60% en 12 meses.</div></div><div style="padding:9px;margin-bottom:7px;border-radius:2px;background:rgba(30,70,120,.06);border:1px solid rgba(30,70,120,.15);border-left:3px solid #1E4678;"><div style="font-family:var(--sans);font-size:9px;text-transform:uppercase;letter-spacing:1px;color:#1E4678;font-weight:600;">Centro — infraexplotado</div><div style="font-family:var(--body);font-size:10px;color:var(--smoke);margin-top:3px;">Solo +${DB.ventas_zona.find(z=>z.zona==='Centro').yoy}% con mix Premium 55%.</div></div><div style="padding:9px;border-radius:2px;background:rgba(184,147,90,.07);border:1px solid rgba(184,147,90,.2);border-left:3px solid var(--gold);"><div style="font-family:var(--sans);font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--gold2);font-weight:600;">Norte × Upsell Estratégico</div><div style="font-family:var(--body);font-size:10px;color:var(--smoke);margin-top:3px;">61% Premium. Upsell referencias Estratégico con cartera actual.</div></div>`;
+}
+function renderChannels(){
+  const el=document.getElementById('ch-kpis');
+  if(el)el.innerHTML=DB.ventas_canal.slice(0,4).map((c,i)=>`<div class="kpi-card" style="border-top-color:${CANAL_COLORS[i]};"><div class="card-title">${c.canal}</div><div class="kv" style="font-size:16px;">${(c.ene+c.feb+c.mar+c.abr+c.may+c.jun).toFixed(2)} M€</div><div class="kd up">▲ +${c.yoy}% YoY</div></div>`).join('');
+  const combosEl=document.getElementById('ch-combos');
+  if(combosEl)combosEl.innerHTML=[['Levante','Restaurantes','2,90','22,3%'],['Levante','Bares/Caf.','1,34','10,3%'],['Norte','Restaurantes','1,06','8,1%'],['Canarias','Restaurantes','0,76','5,8%'],['Canarias','Alojamientos','0,37','2,9%']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="tb">${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+  const gbEl=document.getElementById('ch-growth-bars');
+  if(gbEl){const sorted=[...DB.ventas_canal].sort((a,b)=>b.yoy-a.yoy);const maxY=sorted[0].yoy;gbEl.innerHTML=sorted.map(c=>barHtml(c.canal,c.yoy/maxY*88,'+'+c.yoy+'%',c.yoy>20?'#4A7A3A':c.yoy>10?'#8B2535':'#B8AB96','110px')).join('');}
+}
+function renderClients(){
+  const ncEl=document.getElementById('nc-list');
+  if(ncEl)ncEl.innerHTML=DB.clientes_nuevos.map(c=>`<div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--cream2);"><div style="width:28px;height:28px;border-radius:1px;background:var(--burgundy);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:11px;color:var(--cream);flex-shrink:0;">${c.nombre[0]}</div><div style="flex:1;"><div style="font-family:var(--body);font-size:11px;font-weight:500;color:var(--ink);">${c.nombre}</div><div style="font-family:var(--sans);font-size:9px;color:var(--smoke);text-transform:uppercase;letter-spacing:.5px;">${c.zona} · ${c.canal}</div></div><div style="font-family:var(--sans);font-size:9px;color:var(--smoke);">${c.fecha}</div></div>`).join('');
+  const inEl=document.getElementById('inactive-list');
+  if(inEl)inEl.innerHTML=`<table><thead><tr><th>Cliente</th><th>Zona</th><th>Días</th><th>Valor histórico</th><th>Acción</th></tr></thead><tbody>`+DB.clientes_inactivos.map(c=>`<tr><td class="tb">${c.nombre}</td><td>${c.zona}</td><td><span class="badge ${c.dias>100?'br':c.dias>90?'by':'bx'}">${c.dias}d</span></td><td style="color:var(--gold2);font-family:var(--serif);">${c.valor}</td><td><button class="btn" style="font-size:8px;padding:2px 8px;" onclick="toast('Visita programada para ${c.nombre}')">Programar visita</button></td></tr>`).join('')+`</tbody></table>`;
+}
+function renderActions(){
+  const el=document.getElementById('action-items');
+  if(!el)return;
+  const colors={burgundy:'var(--burgundy)',gold:'var(--gold)',green:'#5A8A4A'};
+  const bc={burgundy:'br',gold:'by',green:'bg'};
+  el.innerHTML=DB.acciones.map(a=>`<div class="plan-item" style="border-left-color:${colors[a.nivel]||'var(--gold)'};"><div class="plan-header"><span class="badge ${bc[a.nivel]||'by'}">${a.id}</span><div class="plan-title">${a.titulo}</div><span class="badge bx">${a.mes}</span><span class="badge bx">${a.area}</span></div><div style="font-family:var(--body);font-size:11px;color:var(--smoke);line-height:1.6;margin-bottom:8px;">${a.desc}</div><div style="display:flex;gap:5px;flex-wrap:wrap;"><span class="badge bb">KPI: ${a.kpi}</span><span class="badge bg">Obj: ${a.objetivo}</span></div></div>`).join('');
+}
+function renderKPIs(){
+  const el=document.getElementById('kpi-cards');
+  if(!el)return;
+  el.innerHTML=DB.kpis.map(k=>{
+    const pct=Math.min(k.actual/k.objetivo*100,100);
+    const color=pct>=80?'#4A7A3A':pct>=50?'var(--gold2)':'var(--burgundy)';
+    return`<div class="card card-accent"><div class="card-title">KPI ${k.id} — ${k.nombre}</div><div style="display:flex;justify-content:space-between;align-items:flex-end;margin:6px 0;"><div><div style="font-family:var(--serif);font-size:20px;color:${color};">${k.actual}${k.unidad}</div><div style="font-family:var(--sans);font-size:9px;color:var(--smoke);text-transform:uppercase;letter-spacing:1px;">Actual</div></div><div style="text-align:right;"><div style="font-family:var(--serif);font-size:18px;color:#4A7A3A;">${k.objetivo}${k.unidad}</div><div style="font-family:var(--sans);font-size:9px;color:var(--smoke);text-transform:uppercase;letter-spacing:1px;">Objetivo Dic-23</div></div></div><div class="progress"><div class="progress-fill" style="width:${pct.toFixed(1)}%;background:${color};"></div></div><div style="font-family:var(--sans);font-size:9px;color:var(--smoke);margin-top:4px;text-transform:uppercase;letter-spacing:.5px;">${pct.toFixed(0)}% del objetivo · Acción: ${k.accion}</div></div>`;
+  }).join('');
+}
+function addClient(){
+  const name=document.getElementById('nc-name').value.trim();
+  if(!name){toast('Introduce el nombre del cliente');return;}
+  DB.clientes_nuevos.unshift({nombre:name,zona:document.getElementById('nc-zona').value,canal:document.getElementById('nc-canal').value,fecha:'Hoy'});
+  ['nc-name','nc-notes','nc-prod'].forEach(id=>document.getElementById(id).value='');
+  renderClients();toast('Cliente "'+name+'" registrado');
+}
+function saveAction(){
+  const title=document.getElementById('m-title').value.trim();
+  if(!title){toast('Introduce un título');return;}
+  DB.acciones.push({id:'R'+(DB.acciones.length+1),titulo:title,mes:document.getElementById('m-month').value,area:document.getElementById('m-area').value,desc:document.getElementById('m-desc').value||'Sin descripción.',kpi:document.getElementById('m-kpi').value||'Por definir',objetivo:document.getElementById('m-obj').value||'Por definir',nivel:'gold'});
+  closeModal();['m-title','m-desc','m-kpi','m-obj'].forEach(id=>document.getElementById(id).value='');
+  renderActions();toast('Acción añadida al plan');
+}
+function saveCustomAlert(){const t=document.getElementById('custom-alert-target').value.trim();if(!t){toast('Indica zona o producto');return;}toast('Alerta guardada para: '+t);}
+
+// DATA MANAGER
+function buildSheetTabs(){
+  const wrap=document.getElementById('sheet-tabs');
+  if(!wrap)return;
+  wrap.innerHTML=Object.entries(SHEETS).map(([k,s])=>`<span class="sheet-tab${k===currentSheet?' active':''}" onclick="switchSheet('${k}')">${s.label}</span>`).join('');
+}
+function switchSheet(key){currentSheet=key;changedRows.clear();selectedRows.clear();buildSheetTabs();renderDMSheet(key);}
+function renderDMSheet(key){
+  buildSheetTabs();
+  const s=SHEETS[key],data=DB[s.key];
+  document.getElementById('dm-thead').innerHTML=`<tr><th style="width:28px;"><input type="checkbox" onchange="toggleAllRows(this)" style="accent-color:var(--gold);"/></th>${s.labels.map(l=>`<th>${l}</th>`).join('')}<th>Del.</th></tr>`;
+  document.getElementById('dm-tbody').innerHTML=data.map((row,ri)=>`<tr id="dmr-${ri}" class="${changedRows.has(ri)?'changed':''}"><td style="text-align:center;padding:4px;"><input type="checkbox" onchange="toggleRow(${ri},this)" ${selectedRows.has(ri)?'checked':''} style="accent-color:var(--gold);"/></td>${s.cols.map((c,ci)=>`<td><input type="${s.types[ci]==='num'?'number':'text'}" value="${row[c]??''}" step="${s.types[ci]==='num'?'0.01':undefined}" onchange="cellChanged(${ri},'${c}',this.value,'${s.types[ci]}')" onkeydown="navCell(event,${ri},${ci})"/></td>`).join('')}<td class="row-actions"><button class="btn" style="font-size:8px;padding:1px 6px;color:var(--burgundy);" onclick="deleteRow(${ri})">✕</button></td></tr>`).join('');
+  updateDMStats(key);
+}
+function cellChanged(ri,col,val,type){const s=SHEETS[currentSheet];DB[s.key][ri][col]=type==='num'?parseFloat(val)||0:val;changedRows.add(ri);document.getElementById('dmr-'+ri)?.classList.add('changed');document.getElementById('dm-hint').textContent='Cambios pendientes — pulsa "Aplicar cambios"';updateDMStats(currentSheet);}
+function navCell(e,ri,ci){if(e.key==='Tab'||e.key==='Enter'){e.preventDefault();const s=SHEETS[currentSheet];let nri=ri,nci=e.shiftKey?ci-1:ci+1;if(nci>=s.cols.length){nci=0;nri++;}if(nci<0){nci=s.cols.length-1;nri--;}const nextRow=document.getElementById('dmr-'+nri);if(nextRow){const inputs=nextRow.querySelectorAll('input[type]');if(inputs[nci+1])inputs[nci+1].focus();}}}
+function addRow(){const s=SHEETS[currentSheet];const newRow={};s.cols.forEach((c,i)=>{newRow[c]=s.types[i]==='num'?0:'';});DB[s.key].push(newRow);const ri=DB[s.key].length-1;changedRows.add(ri);renderDMSheet(currentSheet);setTimeout(()=>{const r=document.getElementById('dmr-'+ri);if(r){const inp=r.querySelectorAll('input');if(inp[1])inp[1].focus();}},50);}
+function deleteRow(ri){DB[SHEETS[currentSheet].key].splice(ri,1);changedRows.clear();selectedRows.clear();renderDMSheet(currentSheet);applyDataChanges(true);}
+function toggleRow(ri,cb){cb.checked?selectedRows.add(ri):selectedRows.delete(ri);document.getElementById('del-btn').style.display=selectedRows.size?'inline-block':'none';}
+function toggleAllRows(cb){const s=SHEETS[currentSheet];selectedRows.clear();if(cb.checked)DB[s.key].forEach((_,i)=>selectedRows.add(i));document.getElementById('del-btn').style.display=selectedRows.size?'inline-block':'none';renderDMSheet(currentSheet);}
+function deleteSelected(){const s=SHEETS[currentSheet];DB[s.key]=DB[s.key].filter((_,i)=>!selectedRows.has(i));changedRows.clear();selectedRows.clear();renderDMSheet(currentSheet);applyDataChanges(true);}
+function updateDMStats(key){const s=SHEETS[key];const el=document.getElementById('dm-stats');if(el)el.innerHTML=`Hoja: <span>${s.label}</span> &nbsp; Filas: <span>${DB[s.key].length}</span> &nbsp; Cambios: <span style="color:${changedRows.size>0?'var(--gold2)':'var(--ink3)'};">${changedRows.size}</span>`;}
+function applyDataChanges(silent){changedRows.clear();document.getElementById('dm-hint').textContent='';renderAll();if(!silent)toast('Cambios aplicados al dashboard');renderDMSheet(currentSheet);}
+function exportXLSX(){
+  const sheets=Object.entries(SHEETS);
+  let content='';
+  sheets.forEach(([k,s])=>{const data=DB[s.key];content+='--- '+s.label+' ---\r\n'+s.labels.join('\t')+'\r\n';data.forEach(row=>{content+=s.cols.map(c=>{const v=row[c]??'';return typeof v==='string'&&v.includes('\t')?'"'+v+'"':v;}).join('\t')+'\r\n';});content+='\r\n';});
+  const blob=new Blob(['\uFEFF'+content],{type:'text/tab-separated-values;charset=utf-8'});
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='MartinezLacuesta_Dashboard_Data.tsv';document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
+  toast('Datos exportados — Abre en Excel como TSV');
+}
+function importCSV(){document.getElementById('csv-file').click();}
+function handleCSVImport(e){const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=ev=>parseAndImportCSV(ev.target.result,file.name);reader.readAsText(file,'UTF-8');e.target.value='';}
+function parseAndImportCSV(text,filename){const lines=text.split(/\r?\n/).filter(l=>l.trim());if(lines.length<2){toast('CSV vacío o inválido');return;}const delim=lines[0].includes('\t')?'\t':',';const headers=lines[0].split(delim).map(h=>h.trim().toLowerCase().replace(/\s+/g,'_').replace(/[^a-z0-9_]/g,''));const s=SHEETS[currentSheet];const rows=[];lines.slice(1).forEach(line=>{const vals=line.split(delim);const row={};s.cols.forEach((col,ci)=>{const idx=headers.indexOf(col);const raw=vals[idx>=0?idx:ci]?.trim()??'';row[col]=s.types[ci]==='num'?parseFloat(raw)||0:raw;});rows.push(row);});if(!rows.length){toast('Sin filas válidas');return;}const replace=confirm(`${rows.length} filas desde "${filename}".\n¿Reemplazar datos actuales de "${s.label}"?`);if(replace)DB[s.key]=rows;else DB[s.key].push(...rows);changedRows.clear();selectedRows.clear();renderDMSheet(currentSheet);applyDataChanges();toast((replace?'Reemplazados':'Añadidos')+' '+rows.length+' registros');}
+function simulateSync(){toast('Sincronizando datos de ventas...');}
+
+let _tt;
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.style.display='block';clearTimeout(_tt);_tt=setTimeout(()=>el.style.display='none',3200);}
+
+function renderAll(){
+  renderZonaBars();renderCanalBars();renderTopProducts();renderAlerts();
+  renderMonthlyZona();renderMonthlyProductos();renderMonthlyCanal();
+  renderPortfolio();renderGeography();renderChannels();
+  renderClients();renderActions();renderKPIs();
+}
+renderAll();buildSheetTabs();
+document.querySelectorAll('.modal-bg').forEach(b=>{b.addEventListener('click',e=>{if(e.target===b)closeModal();});});
+</script>
+</body>
+</html>

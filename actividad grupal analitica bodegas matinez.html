@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Bodegas Martínez Lacuesta</title>
+<style>
+/* ── RESET & BASE ────────────────────────────────── */
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;height:100%;overflow:hidden;background:#1a1008;
+  font-family:'Georgia',serif;color:#2b1a0e;}
+
+/* ── SLIDE SHELL ─────────────────────────────────── */
+.deck{position:relative;width:100%;height:100vh;}
+.slide{
+  display:none;position:absolute;inset:0;
+  background:#f5f0e8;
+  padding:0;
+}
+.slide.active{display:flex;flex-direction:column;}
+
+/* ── HEADER BAR ──────────────────────────────────── */
+.hbar{
+  display:flex;align-items:center;justify-content:space-between;
+  background:#6b1320;color:#f5f0e8;
+  padding:10px 36px;flex-shrink:0;
+  border-bottom:3px solid #9c1c30;
+}
+.hbar .section-tag{font-size:10px;letter-spacing:3px;text-transform:uppercase;opacity:.75;font-family:'Georgia',serif;}
+.hbar .slide-counter{font-size:11px;letter-spacing:1px;opacity:.75;font-family:'Georgia',serif;}
+
+/* ── CONTENT AREA ────────────────────────────────── */
+.content{
+  flex:1;overflow:hidden;
+  padding:24px 40px 16px;
+  display:flex;flex-direction:column;
+}
+
+/* ── TYPOGRAPHY ──────────────────────────────────── */
+.slide-title{
+  font-size:22px;font-weight:700;color:#6b1320;
+  margin-bottom:4px;line-height:1.25;
+  border-left:4px solid #6b1320;padding-left:12px;
+  font-family:'Georgia',serif;
+}
+.slide-sub{
+  font-size:12px;color:#5a3e2b;margin-bottom:16px;
+  padding-left:16px;font-style:italic;
+}
+.slide-note{
+  font-size:11px;color:#7a5c3e;background:#ede8dd;
+  border-left:3px solid #9c7a50;padding:8px 12px;
+  margin-bottom:14px;border-radius:0 4px 4px 0;
+}
+
+/* ── PORTADA ─────────────────────────────────────── */
+.portada{
+  background:linear-gradient(160deg,#2b1208 0%,#6b1320 55%,#3d0c14 100%);
+  justify-content:center;align-items:flex-start;
+  padding:48px 56px;
+}
+.portada .brand-line{
+  font-size:11px;letter-spacing:5px;text-transform:uppercase;
+  color:#c9a87c;margin-bottom:20px;
+}
+.portada h1{
+  font-size:48px;font-weight:700;color:#f5f0e8;
+  line-height:1.1;margin-bottom:10px;
+  font-family:'Georgia',serif;
+}
+.portada h1 em{color:#c9a87c;font-style:normal;}
+.portada .port-sub{
+  font-size:15px;color:#d9c9b0;margin-bottom:36px;
+  font-style:italic;max-width:560px;line-height:1.5;
+}
+.port-stats{display:flex;gap:32px;margin-top:8px;}
+.port-stat{border-top:2px solid #9c1c30;padding-top:12px;min-width:120px;}
+.port-stat .ps-val{font-size:22px;font-weight:700;color:#c9a87c;font-family:'Georgia',serif;}
+.port-stat .ps-lbl{font-size:10px;color:#c9a87c;opacity:.7;letter-spacing:1px;margin-top:3px;}
+.portada .date-line{
+  position:absolute;bottom:36px;right:56px;
+  font-size:11px;color:#9c7a50;letter-spacing:2px;
+}
+
+/* ── DIVIDER SLIDES ──────────────────────────────── */
+.divider{
+  background:linear-gradient(135deg,#3d0c14 0%,#6b1320 60%,#2b1208 100%);
+  justify-content:center;align-items:flex-start;
+  padding:48px 56px;
+}
+.divider .cap-label{
+  font-size:10px;letter-spacing:4px;text-transform:uppercase;
+  color:#c9a87c;margin-bottom:16px;
+}
+.divider h2{
+  font-size:42px;font-weight:700;color:#f5f0e8;
+  line-height:1.15;margin-bottom:20px;
+  font-family:'Georgia',serif;max-width:500px;
+}
+.divider h2 em{color:#c9a87c;font-style:normal;}
+.divider p{font-size:13px;color:#d9c9b0;max-width:500px;line-height:1.7;}
+
+/* ── KPI GRIDS ───────────────────────────────────── */
+.kpi-grid{display:grid;gap:12px;}
+.kpi-grid-4{grid-template-columns:repeat(4,1fr);}
+.kpi-grid-3{grid-template-columns:repeat(3,1fr);}
+.kpi-grid-2{grid-template-columns:repeat(2,1fr);}
+.kpi-box{
+  background:#fff;border:1px solid #ddd5c5;
+  border-top:3px solid #6b1320;
+  padding:14px 16px;border-radius:2px;
+}
+.kpi-box .kv{font-size:26px;font-weight:700;color:#6b1320;font-family:'Georgia',serif;}
+.kpi-box .kl{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:#9c7a50;margin-bottom:4px;}
+.kpi-box .ks{font-size:10px;color:#7a5c3e;margin-top:4px;}
+.kpi-box.kpi-green .kv{color:#2d6a2a;}
+.kpi-box.kpi-amber .kv{color:#9c6c20;}
+
+/* ── TWO COLUMN ──────────────────────────────────── */
+.two-col{display:grid;gap:16px;flex:1;min-height:0;}
+.two-col-6040{grid-template-columns:60% 1fr;}
+.two-col-5050{grid-template-columns:1fr 1fr;}
+.two-col-4060{grid-template-columns:40% 1fr;}
+.panel{background:#fff;border:1px solid #ddd5c5;padding:16px;border-radius:2px;}
+.panel h4{
+  font-size:10px;text-transform:uppercase;letter-spacing:2px;
+  color:#9c7a50;margin-bottom:12px;padding-bottom:6px;
+  border-bottom:1px solid #e8e0d0;
+}
+
+/* ── BAR CHARTS ──────────────────────────────────── */
+.bar-list{display:flex;flex-direction:column;gap:8px;}
+.bar-row{display:flex;align-items:center;gap:10px;}
+.bar-lbl{font-size:11px;color:#3d2010;text-align:right;flex-shrink:0;}
+.bar-track{flex:1;background:#ede8dd;border-radius:2px;overflow:hidden;height:24px;}
+.bar-fill{height:100%;display:flex;align-items:center;padding-left:8px;
+  font-size:10px;font-weight:700;color:#fff;border-radius:2px;white-space:nowrap;}
+.bar-val{font-size:10px;color:#7a5c3e;flex-shrink:0;min-width:52px;text-align:right;}
+
+/* ── LINE CHART (SVG-based) ──────────────────────── */
+.chart-wrap{background:#fff;border:1px solid #ddd5c5;padding:12px 16px;border-radius:2px;}
+.chart-wrap h4{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:#9c7a50;margin-bottom:8px;}
+.chart-wrap svg{width:100%;display:block;}
+
+/* ── TABLE ───────────────────────────────────────── */
+table{width:100%;border-collapse:collapse;font-size:11px;}
+thead th{background:#6b1320;color:#f5f0e8;padding:7px 10px;text-align:left;font-weight:600;letter-spacing:.5px;}
+tbody td{padding:7px 10px;border-bottom:1px solid #ede8dd;color:#3d2010;}
+tbody tr:nth-child(even) td{background:#faf7f2;}
+tbody tr:hover td{background:#f0ead9;}
+.tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:9px;font-weight:700;letter-spacing:.5px;}
+.tag-p{background:#f5e6e8;color:#6b1320;}
+.tag-e{background:#e8f0e6;color:#2d6a2a;}
+.tag-s{background:#f5f0e0;color:#9c6c20;}
+.pos{color:#2d6a2a;font-weight:700;}
+.neg{color:#9c1c30;font-weight:700;}
+
+/* ── INSIGHT BOX ─────────────────────────────────── */
+.insight{
+  background:#fff8ee;border:1px solid #d4b896;
+  border-left:4px solid #9c7a50;
+  padding:10px 14px;border-radius:0 4px 4px 0;
+  font-size:11px;color:#5a3e2b;line-height:1.6;
+  flex-shrink:0;
+}
+.insight strong{color:#6b1320;}
+
+/* ── CLOSING SLIDE ───────────────────────────────── */
+.closing{
+  background:linear-gradient(160deg,#2b1208 0%,#6b1320 55%,#1a0808 100%);
+  justify-content:center;align-items:center;text-align:center;
+  padding:48px 56px;
+}
+.closing h2{font-size:32px;color:#f5f0e8;font-family:'Georgia',serif;margin-bottom:10px;line-height:1.3;}
+.closing h2 em{color:#c9a87c;font-style:normal;}
+.closing p{font-size:13px;color:#d9c9b0;max-width:560px;margin:0 auto 32px;line-height:1.7;}
+.closing-bullets{display:flex;flex-direction:column;gap:10px;max-width:480px;margin:0 auto;}
+.closing-bullet{
+  background:rgba(201,168,124,.12);border:1px solid rgba(201,168,124,.25);
+  border-left:3px solid #c9a87c;padding:10px 16px;
+  font-size:12px;color:#f5f0e8;text-align:left;border-radius:0 4px 4px 0;
+}
+.closing-footer{
+  position:absolute;bottom:24px;font-size:10px;color:#9c7a50;letter-spacing:1px;
+}
+
+/* ── NAV ─────────────────────────────────────────── */
+.nav{
+  position:fixed;bottom:18px;left:50%;transform:translateX(-50%);
+  display:flex;gap:8px;align-items:center;z-index:200;
+  background:rgba(43,18,8,.88);padding:8px 18px;
+  border-radius:32px;border:1px solid rgba(201,168,124,.3);
+  box-shadow:0 4px 20px rgba(0,0,0,.5);
+}
+.nav button{
+  background:none;border:none;color:#c9a87c;cursor:pointer;
+  font-size:11px;padding:3px 10px;border-radius:20px;
+  font-family:'Georgia',serif;transition:.15s;
+  letter-spacing:.5px;
+}
+.nav button:hover{background:#6b1320;color:#f5f0e8;}
+.dots{display:flex;gap:5px;align-items:center;}
+.dot{width:6px;height:6px;border-radius:50%;background:#5a3e2b;cursor:pointer;transition:.2s;border:1px solid #9c7a50;}
+.dot.active{background:#c9a87c;transform:scale(1.25);}
+.nav .ctr{font-size:10px;color:#9c7a50;min-width:48px;text-align:center;letter-spacing:1px;}
+
+/* ── WATERFALL ───────────────────────────────────── */
+.wf-row{display:flex;align-items:center;gap:8px;margin-bottom:7px;}
+.wf-lbl{font-size:10px;color:#3d2010;min-width:180px;flex-shrink:0;}
+.wf-track{flex:1;background:#ede8dd;border-radius:2px;height:20px;position:relative;}
+.wf-fill{position:absolute;top:0;left:0;height:100%;border-radius:2px;
+  display:flex;align-items:center;padding:0 6px;font-size:9px;font-weight:700;color:#fff;}
+.wf-val{font-size:10px;min-width:56px;text-align:right;flex-shrink:0;}
+
+/* ── FORECAST TABLE ──────────────────────────────── */
+.fc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px;}
+.fc-box{background:#fff;border:1px solid #ddd5c5;border-top:3px solid #9c7a50;padding:12px 14px;border-radius:2px;}
+.fc-box .fv{font-size:20px;font-weight:700;color:#6b1320;font-family:'Georgia',serif;}
+.fc-box .fl{font-size:9px;text-transform:uppercase;letter-spacing:1px;color:#9c7a50;margin-bottom:3px;}
+.fc-box .fd{font-size:10px;color:#7a5c3e;margin-top:3px;}
+
+/* ── HELPERS ─────────────────────────────────────── */
+.flex-row{display:flex;gap:12px;align-items:flex-start;}
+.flex-col{display:flex;flex-direction:column;gap:10px;}
+.mt8{margin-top:8px;}
+.mt12{margin-top:12px;}
+.w100{width:100%;}
+.source{font-size:9px;color:#9c7a50;margin-top:auto;padding-top:8px;letter-spacing:.5px;}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 01 — PORTADA
+═══════════════════════════════════════════════════ -->
+<div class="slide portada active" id="s1">
+  <div class="brand-line">Bodegas Martínez Lacuesta · Haro, La Rioja · Desde 1895</div>
+  <h1>Cómo usar los datos<br/>para <em>vender más</em></h1>
+  <p class="port-sub">Historia ejecutiva basada en 182.321 registros de ventas,<br/>19.779 clientes y 30 productos · Mayo de 2026</p>
+  <div class="port-stats">
+    <div class="port-stat"><div class="ps-val">13,03 M€</div><div class="ps-lbl">Ventas analizadas</div></div>
+    <div class="port-stat"><div class="ps-val">4,68 M</div><div class="ps-lbl">Botellas equivalentes</div></div>
+    <div class="port-stat"><div class="ps-val">+13,4%</div><div class="ps-lbl">Crecimiento YTD 2023</div></div>
+    <div class="port-stat"><div class="ps-val">19.779</div><div class="ps-lbl">Clientes únicos</div></div>
+  </div>
+  <div class="date-line">Mayo 2026</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 02 — RESUMEN EJECUTIVO
+═══════════════════════════════════════════════════ -->
+<div class="slide" id="s2">
+  <div class="hbar"><span class="section-tag">Resumen ejecutivo</span><span class="slide-counter">02 / 21</span></div>
+  <div class="content">
+    <div class="slide-title">La foto completa en una sola página</div>
+    <div class="slide-sub">El negocio crece, pero lo hace apoyado en pocos motores comerciales.</div>
+    <div class="kpi-grid kpi-grid-4" style="margin-bottom:14px;">
+      <div class="kpi-box"><div class="kl">Ventas analizadas</div><div class="kv">13,03 M€</div><div class="ks">Período completo analizado</div></div>
+      <div class="kpi-box"><div class="kl">Botellas equivalentes</div><div class="kv">4,68 M</div><div class="ks">Volumen total del período</div></div>
+      <div class="kpi-box kpi-green"><div class="kl">Crecimiento ventas YTD</div><div class="kv">+13,4%</div><div class="ks">2023 vs 2022 (ene–jun)</div></div>
+      <div class="kpi-box kpi-green"><div class="kl">Crecimiento volumen YTD</div><div class="kv">+16,1%</div><div class="ks">Botellas 2023 vs 2022</div></div>
+    </div>
+    <div class="two-col two-col-5050" style="flex:1;min-height:0;">
+      <div class="panel">
+        <h4>Señales clave del negocio</h4>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div class="slide-note" style="margin:0;">Levante concentra el <strong style="color:#6b1320;">52,7%</strong> de la facturación total.</div>
+          <div class="slide-note" style="margin:0;">Restaurantes aportan el <strong style="color:#6b1320;">41,9%</strong> de las ventas totales.</div>
+          <div class="slide-note" style="margin:0;">Los <strong style="color:#6b1320;">5 vinos líderes</strong> explican el 40,7% del negocio.</div>
+          <div class="slide-note" style="margin:0;">El volumen crece más rápido que los euros: hay que <strong style="color:#6b1320;">vigilar el mix y el precio.</strong></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h4>Concentración por zona — peso relativo (%)</h4>
+        <div class="bar-list">
+          <div class="bar-row"><div class="bar-lbl" style="width:80px;">Levante</div><div class="bar-track"><div class="bar-fill" style="width:52.7%;background:#6b1320;">52,7%</div></div><div class="bar-val">6,86 M€</div></div>
+          <div class="bar-row"><div class="bar-lbl" style="width:80px;">Norte</div><div class="bar-track"><div class="bar-fill" style="width:19.4%;background:#9c3040;">19,4%</div></div><div class="bar-val">2,53 M€</div></div>
+          <div class="bar-row"><div class="bar-lbl" style="width:80px;">Canarias</div><div class="bar-track"><div class="bar-fill" style="width:10.6%;background:#b55040;">10,6%</div></div><div class="bar-val">1,38 M€</div></div>
+          <div class="bar-row"><div class="bar-lbl" style="width:80px;">Andalucía</div><div class="bar-track"><div class="bar-fill" style="width:10%;background:#c97050;">10,0%</div></div><div class="bar-val">1,30 M€</div></div>
+          <div class="bar-row"><div class="bar-lbl" style="width:80px;">Centro</div><div class="bar-track"><div class="bar-fill" style="width:7.4%;background:#c9a87c;">7,4%</div></div><div class="bar-val">960 K€</div></div>
+        </div>
+        <div style="margin-top:10px;font-size:10px;color:#9c7a50;font-style:italic;">Las 3 primeras zonas suman el 82,6%.</div>
+      </div>
+    </div>
+    <div class="source">Fuente: dataset consolidado de ventas de Bodegas Martínez</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 03 — BASE ANALÍTICA
+═══════════════════════════════════════════════════ -->
+<div class="slide" id="s3">
+  <div class="hbar"><span class="section-tag">Base analítica</span><span class="slide-counter">03 / 21</span></div>
+  <div class="content">
+    <div class="slide-title">Qué estamos midiendo</div>
+    <div class="slide-sub">Antes de hablar de negocio, conviene ver qué tan sólida es la base.</div>
+    <div class="kpi-grid kpi-grid-4" style="margin-bottom:14px;">
+      <div class="kpi-box"><div class="kl">Clientes únicos</div><div class="kv">19.779</div></div>
+      <div class="kpi-box"><div class="kl">Productos activos</div><div class="kv">30</div></div>
+      <div class="kpi-box"><div class="kl">Meses observados</div><div class="kv">12</div></div>
+      <div class="kpi-box"><div class="kl">Total registros</div><div class="kv">182.321</div></div>
+    </div>
+    <div class="two-col two-col-5050" style="flex:1;min-height:0;">
+      <div class="panel">
+        <h4>Estructura del dato</h4>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div>
+            <div style="font-size:11px;font-weight:700;color:#6b1320;margin-bottom:3px;">Grano del dato</div>
+            <div style="font-size:11px;color:#3d2010;line-height:1.6;">Una fila representa cliente + tipo de cliente + zona + producto + mes.</div>
+          </div>
+          <div>
+            <div style="font-size:11px;font-weight:700;color:#6b1320;margin-bottom:3px;">Limpieza aplicada</div>
+            <div style="font-size:11px;color:#3d2010;line-height:1.6;">Se corrigieron claves, formatos, nulos prácticos y cruces sin pérdida de filas.</div>
+          </div>
+          <div style="background:#fff8ee;border-left:3px solid #9c1c30;padding:8px 12px;">
+            <div style="font-size:11px;font-weight:700;color:#9c1c30;margin-bottom:3px;">Señal a vigilar</div>
+            <div style="font-size:11px;color:#3d2010;line-height:1.6;">El 34,5% de las filas tienen ventas en cero. Sirven para seguimiento, pero no deben confundirse con actividad real.</div>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <h4>Alcance y límites del análisis</h4>
+        <div style="font-size:11px;color:#3d2010;line-height:1.8;">
+          <p style="margin-bottom:8px;">El dataset consolidado quedó completo en los joins relevantes de producto y marca.</p>
+          <p style="margin-bottom:8px;">El análisis es <strong>descriptivo</strong>: muestra dónde están el tamaño, el crecimiento y la concentración.</p>
+          <p>No se infiere causalidad; se identifican <strong style="color:#6b1320;">palancas comerciales</strong> para actuar y medir después.</p>
+        </div>
+        <div style="margin-top:16px;background:#f5f0e8;border:1px solid #ddd5c5;padding:10px 12px;">
+          <div style="font-size:10px;color:#9c7a50;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">Precio medio realizado</div>
+          <div style="font-size:26px;font-weight:700;color:#6b1320;font-family:'Georgia',serif;">2,79 €</div>
+          <div style="font-size:10px;color:#7a5c3e;">por botella — período completo</div>
+        </div>
+      </div>
+    </div>
+    <div class="source">Fuente: dataset consolidado de ventas de Bodegas Martínez</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 04 — KPIs CLAVE
+═══════════════════════════════════════════════════ -->
+<div class="slide" id="s4">
+  <div class="hbar"><span class="section-tag">KPIs</span><span class="slide-counter">04 / 21</span></div>
+  <div class="content">
+    <div class="slide-title">Cuatro números para abrir la conversación</div>
+    <div class="slide-sub">Si dirección sólo retiene una diapositiva, debería ser esta.</div>
+    <div class="kpi-grid kpi-grid-4" style="margin-bottom:16px;">
+      <div class="kpi-box"><div class="kl">Clientes únicos</div><div class="kv">19.779</div><div class="ks">Base activa identificada</div></div>
+      <div class="kpi-box"><div class="kl">Productos activos</div><div class="kv">30</div><div class="ks">SKUs con ventas registradas</div></div>
+      <div class="kpi-box"><div class="kl">Precio medio realizado</div><div class="kv">2,79 €</div><div class="ks">Por botella equivalente</div></div>
+      <div class="kpi-box"><div class="kl">Peso 3 zonas líderes</div><div class="kv">82,6%</div><div class="ks">Levante + Norte + Canarias</div></div>
+    </div>
+    <div class="two-col two-col-5050" style="flex:1;min-height:0;">
+      <div class="insight" style="padding:16px 18px;">
+        <strong>Qué nos dice esto</strong><br/><br/>
+        Hay escala suficiente para profesionalizar decisiones comerciales. El reto ya no es ver si existe negocio, sino concentrarse en dónde está el <strong>retorno marginal más alto</strong>.
+      </div>
+      <div class="insight" style="border-left-color:#9c1c30;padding:16px 18px;">
+        <strong>Qué no nos dice todavía</strong><br/><br/>
+        El dataset no explica por sí solo por qué crece cada línea. Para eso hará falta conectar <strong>promociones, cobertura comercial, disponibilidad y acciones por canal</strong>.
+      </div>
+    </div>
+    <div class="source">Fuente: dataset consolidado de ventas de Bodegas Martínez</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 05 — TENDENCIA VENTAS MENSUALES
+═══════════════════════════════════════════════════ -->
+<div class="slide" id="s5">
+  <div class="hbar"><span class="section-tag">Tendencia</span><span class="slide-counter">05 / 21</span></div>
+  <div class="content">
+    <div class="slide-title">Las ventas mensuales dibujan una trayectoria ascendente</div>
+    <div class="slide-sub">El patrón 2023 está por encima de 2022 en todos los meses comparables.</div>
+    <div class="chart-wrap" style="flex:1;min-height:0;display:flex;flex-direction:column;">
+      <h4>Ventas mensuales (M€) — Ene 2022 a Jun 2023</h4>
+      <svg viewBox="0 0 800 280" preserveAspectRatio="xMidYMid meet" style="flex:1;">
+        <defs>
+          <linearGradient id="lineGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#6b1320" stop-opacity=".18"/>
+            <stop offset="100%" stop-color="#6b1320" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <!-- Grid lines -->
+        <line x1="60" y1="20" x2="60" y2="230" stroke="#ede8dd" stroke-width="1"/>
+        <line x1="60" y1="230" x2="780" y2="230" stroke="#ede8dd" stroke-width="1"/>
+        <line x1="60" y1="179" x2="780" y2="179" stroke="#ede8dd" stroke-width="1" stroke-dasharray="4,4"/>
+        <line x1="60" y1="128" x2="780" y2="128" stroke="#ede8dd" stroke-width="1" stroke-dasharray="4,4"/>
+        <line x1="60" y1="77" x2="780" y2="77" stroke="#ede8dd" stroke-width="1" stroke-dasharray="4,4"/>
+        <!-- Y labels -->
+        <text x="52" y="234" font-size="10" fill="#9c7a50" text-anchor="end">0,0</text>
+        <text x="52" y="183" font-size="10" fill="#9c7a50" text-anchor="end">0,4</text>
+        <text x="52" y="132" font-size="10" fill="#9c7a50" text-anchor="end">0,8</text>
+        <text x="52" y="81" font-size="10" fill="#9c7a50" text-anchor="end">1,2</text>
+        <text x="52" y="30" font-size="10" fill="#9c7a50" text-anchor="end">1,6</text>
+        <!-- Area fill -->
+        <!-- Points: ene22=0.75 feb22=0.83 mar22=1.09 apr22=0.98 may22=1.27 jun22=1.21 | jan23=0.86 feb23=0.96 mar23=1.22 apr23=1.18 may23=1.38 jun23=1.31 -->
+        <!-- x positions: 60+gap*i, gap=(780-60)/12 = 60 each, so x: 90,150,210,270,330,390 | 450(gap),510,570,630,690,750 -->
+        <!-- y = 230 - (val/1.6)*210 -->
+        <!-- 0.75→132 0.83→121 1.09→86 0.98→101 1.27→64 1.21→71 | gap | 0.86→117 0.96→104 1.22→70 1.18→75 1.38→49 1.31→58 -->
+        <polyline points="90,132 150,121 210,86 270,101 330,64 390,71" fill="none" stroke="#9c7a50" stroke-width="2" stroke-dasharray="6,4" opacity=".7"/>
+        <polyline points="480,117 540,104 600,70 660,75 720,49 780,58" fill="none" stroke="#6b1320" stroke-width="2.5"/>
+        <!-- Area under 2023 -->
+        <polygon points="480,117 540,104 600,70 660,75 720,49 780,58 780,230 480,230" fill="url(#lineGrad)"/>
+        <!-- Dots 2022 -->
+        <circle cx="90" cy="132" r="4" fill="#9c7a50"/><text x="90" y="126" font-size="9" fill="#9c7a50" text-anchor="middle">0,75</text>
+        <circle cx="150" cy="121" r="4" fill="#9c7a50"/><text x="150" y="115" font-size="9" fill="#9c7a50" text-anchor="middle">0,83</text>
+        <circle cx="210" cy="86" r="4" fill="#9c7a50"/><text x="210" y="80" font-size="9" fill="#9c7a50" text-anchor="middle">1,09</text>
+        <circle cx="270" cy="101" r="4" fill="#9c7a50"/><text x="270" y="95" font-size="9" fill="#9c7a50" text-anchor="middle">0,98</text>
+        <circle cx="330" cy="64" r="4" fill="#9c7a50"/><text x="330" y="58" font-size="9" fill="#9c7a50" text-anchor="middle">1,27</text>
+        <circle cx="390" cy="71" r="4" fill="#9c7a50"/><text x="390" y="65" font-size="9" fill="#9c7a50" text-anchor="middle">1,21</text>
+        <!-- Dots 2023 -->
+        <circle cx="480" cy="117" r="4" fill="#6b1320"/><text x="480" y="111" font-size="9" fill="#6b1320" text-anchor="middle">0,86</text>
+        <circle cx="540" cy="104" r="4" fill="#6b1320"/><text x="540" y="98" font-size="9" fill="#6b1320" text-anchor="middle">0,96</text>
+        <circle cx="600" cy="70" r="4" fill="#6b1320"/><text x="600" y="64" font-size="9" fill="#6b1320" text-anchor="middle">1,22</text>
+        <circle cx="660" cy="75" r="4" fill="#6b1320"/><text x="660" y="69" font-size="9" fill="#6b1320" text-anchor="middle">1,18</text>
+        <circle cx="720" cy="49" r="5" fill="#6b1320"/><text x="720" y="42" font-size="9" fill="#6b1320" font-weight="700" text-anchor="middle">1,38</text>
+        <circle cx="780" cy="58" r="4" fill="#6b1320"/><text x="780" y="52" font-size="9" fill="#6b1320" text-anchor="middle">1,31</text>
+        <!-- X labels -->
+        <text x="90" y="246" font-size="9" fill="#9c7a50" text-anchor="middle">Ene 22</text>
+        <text x="150" y="246" font-size="9" fill="#9c7a50" text-anchor="middle">Feb 22</text>
+        <text x="210" y="246" font-size="9" fill="#9c7a50" text-anchor="middle">Mar 22</text>
+        <text x="270" y="246" font-size="9" fill="#9c7a50" text-anchor="middle">Abr 22</text>
+        <text x="330" y="246" font-size="9" fill="#9c7a50" text-anchor="middle">May 22</text>
+        <text x="390" y="246" font-size="9" fill="#9c7a50" text-anchor="middle">Jun 22</text>
+        <text x="480" y="246" font-size="9" fill="#6b1320" text-anchor="middle">Ene 23</text>
+        <text x="540" y="246" font-size="9" fill="#6b1320" text-anchor="middle">Feb 23</text>
+        <text x="600" y="246" font-size="9" fill="#6b1320" text-anchor="middle">Mar 23</text>
+        <text x="660" y="246" font-size="9" fill="#6b1320" text-anchor="middle">Abr 23</text>
+        <text x="720" y="246" font-size="9" fill="#6b1320" text-anchor="middle">May 23</text>
+        <text x="780" y="246" font-size="9" fill="#6b1320" text-anchor="middle">Jun 23</text>
+        <!-- Separator line -->
+        <line x1="435" y1="20" x2="435" y2="230" stroke="#c9a87c" stroke-width="1.5" stroke-dasharray="5,4" opacity=".6"/>
+        <text x="435" y="15" font-size="9" fill="#9c7a50" text-anchor="middle">2022 | 2023</text>
+        <!-- Legend -->
+        <line x1="620" y1="265" x2="645" y2="265" stroke="#9c7a50" stroke-width="2" stroke-dasharray="5,3"/>
+        <text x="650" y="268" font-size="9" fill="#9c7a50">2022</text>
+        <line x1="690" y1="265" x2="715" y2="265" stroke="#6b1320" stroke-width="2.5"/>
+        <text x="720" y="268" font-size="9" fill="#6b1320">2023</text>
+      </svg>
+    </div>
+    <div class="source">Fuente: dataset consolidado de ventas de Bodegas Martínez</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 06 — VOLUMEN CRECE MÁS QUE VENTAS
+═══════════════════════════════════════════════════ -->
+<div class="slide" id="s6">
+  <div class="hbar"><span class="section-tag">Tendencia</span><span class="slide-counter">06 / 21</span></div>
+  <div class="content">
+    <div class="slide-title">El volumen crece incluso más que las ventas</div>
+    <div class="slide-sub">Eso suele ser buena noticia al principio, pero obliga a vigilar descuentos y mix.</div>
+    <div class="two-col two-col-6040" style="flex:1;min-height:0;">
+      <div class="chart-wrap" style="display:flex;flex-direction:column;">
+        <h4>Botellas mensuales (millones) — Ene 2022 a Jun 2023</h4>
+        <svg viewBox="0 0 560 230" preserveAspectRatio="xMidYMid meet" style="flex:1;">
+          <line x1="45" y1="15" x2="45" y2="195" stroke="#ede8dd" stroke-width="1"/>
+          <line x1="45" y1="195" x2="545" y2="195" stroke="#ede8dd" stroke-width="1"/>
+          <line x1="45" y1="155" x2="545" y2="155" stroke="#ede8dd" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="45" y1="115" x2="545" y2="115" stroke="#ede8dd" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="45" y1="75" x2="545" y2="75" stroke="#ede8dd" stroke-width="1" stroke-dasharray="3,3"/>
+          <text x="38" y="198" font-size="8" fill="#9c7a50" text-anchor="end">0,0</text>
+          <text x="38" y="158" font-size="8" fill="#9c7a50" text-anchor="end">0,2</text>
+          <text x="38" y="118" font-size="8" fill="#9c7a50" text-anchor="end">0,4</text>
+          <text x="38" y="78" font-size="8" fill="#9c7a50" text-anchor="end">0,6</text>
+          <!-- val/0.6*180; y=195-result -->
+          <!-- 0.26→73, 0.28→84, 0.37→111, 0.35→105, 0.41→123, 0.37→111 | 0.31→93, 0.34→102, 0.43→129, 0.45→135, 0.51→153, 0.48→144 -->
+          <!-- gap per step: (545-45)/12≈42, x: 70,112,154,196,238,280 | 322,364,406,448,490,532 -->
+          <defs><linearGradient id="volGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a7c3a" stop-opacity=".15"/><stop offset="100%" stop-color="#5a7c3a" stop-opacity="0"/></linearGradient></defs>
+          <polygon points="322,102 364,93 406,66 448,60 490,42 532,51 532,195 322,195" fill="url(#volGrad)"/>
+          <polyline points="70,122 112,111 154,85 196,90 238,72 280,85" fill="none" stroke="#9c7a50" stroke-width="1.5" stroke-dasharray="5,3" opacity=".7"/>
+          <polyline points="322,102 364,93 406,66 448,60 490,42 532,51" fill="none" stroke="#5a7c3a" stroke-width="2.5"/>
+          <circle cx="70" cy="122" r="3" fill="#9c7a50"/><text x="70" y="116" font-size="8" fill="#9c7a50" text-anchor="middle">0,26</text>
+          <circle cx="112" cy="111" r="3" fill="#9c7a50"/><text x="112" y="105" font-size="8" fill="#9c7a50" text-anchor="middle">0,28</text>
+          <circle cx="154" cy="85" r="3" fill="#9c7a50"/><text x="154" y="79" font-size="8" fill="#9c7a50" text-anchor="middle">0,37</text>
+          <circle cx="196" cy="90" r="3" fill="#9c7a50"/><text x="196" y="84" font-size="8" fill="#9c7a50" text-anchor="middle">0,35</text>
+          <circle cx="238" cy="72" r="3" fill="#9c7a50"/><text x="238" y="66" font-size="8" fill="#9c7a50" text-anchor="middle">0,41</text>
+          <circle cx="280" cy="85" r="3" fill="#9c7a50"/>
+          <circle cx="322" cy="102" r="3" fill="#5a7c3a"/><text x="322" y="96" font-size="8" fill="#5a7c3a" text-anchor="middle">0,31</text>
+          <circle cx="364" cy="93" r="3" fill="#5a7c3a"/><text x="364" y="87" font-size="8" fill="#5a7c3a" text-anchor="middle">0,34</text>
+          <circle cx="406" cy="66" r="3" fill="#5a7c3a"/><text x="406" y="60" font-size="8" fill="#5a7c3a" text-anchor="middle">0,43</text>
+          <circle cx="448" cy="60" r="3" fill="#5a7c3a"/><text x="448" y="54" font-size="8" fill="#5a7c3a" text-anchor="middle">0,45</text>
+          <circle cx="490" cy="42" r="4" fill="#5a7c3a"/><text x="490" y="36" font-size="8" fill="#5a7c3a" font-weight="700" text-anchor="middle">0,51</text>
+          <circle cx="532" cy="51" r="3" fill="#5a7c3a"/><text x="532" y="45" font-size="8" fill="#5a7c3a" text-anchor="middle">0,48</text>
+          <text x="70" y="210" font-size="8" fill="#9c7a50" text-anchor="middle">E22</text>
+          <text x="154" y="210" font-size="8" fill="#9c7a50" text-anchor="middle">M22</text>
+          <text x="238" y="210" font-size="8" fill="#9c7a50" text-anchor="middle">My22</text>
+          <text x="322" y="210" font-size="8" fill="#5a7c3a" text-anchor="middle">E23</text>
+          <text x="406" y="210" font-size="8" fill="#5a7c3a" text-anchor="middle">M23</text>
+          <text x="490" y="210" font-size="8" fill="#5a7c3a" text-anchor="middle">My23</text>
+          <line x1="301" y1="15" x2="301" y2="195" stroke="#c9a87c" stroke-width="1" stroke-dasharray="4,3" opacity=".5"/>
+        </svg>
+      </div>
+      <div class="flex-col" style="height:100%;">
+        <div class="kpi-box kpi-green"><div class="kl">Ventas YTD 2023 vs 2022</div><div class="kv">+13,4%</div></div>
+        <div class="kpi-box kpi-green"><div class="kl">Volumen YTD 2023 vs 2022</div><div class="kv">+16,1%</div></div>
+        <div class="insight" style="flex:1;">
+          El volumen crece casi <strong>3 puntos más</strong> que los euros. Esto puede indicar mayor presión promocional o un mix desplazado hacia referencias de menor precio.<br/><br/>
+          La prioridad estratégica es convertir ese crecimiento en <strong>valor</strong>, no solo en unidades.
+        </div>
+      </div>
+    </div>
+    <div class="source">Fuente: dataset consolidado de ventas de Bodegas Martínez</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 07 — GEOGRAFÍA: TAMAÑO
+═══════════════════════════════════════════════════ -->
+<div class="slide" id="s7">
+  <div class="hbar"><span class="section-tag">Geografía</span><span class="slide-counter">07 / 21</span></div>
+  <div class="content">
+    <div class="slide-title">La facturación depende mucho de Levante</div>
+    <div class="slide-sub">La concentración geográfica es hoy una fortaleza operativa, pero también un riesgo.</div>
+    <div class="two-col two-col-6040" style="flex:1;min-height:0;">
+      <div class="panel">
+        <h4>Ventas por zona (M€)</h4>
+        <svg viewBox="0 0 440 210" preserveAspectRatio="xMidYMid meet" style="width:100%;display:block;">
+          <!-- bars: Levante 6.86, Norte 2.53, Canarias 1.38, Andalucia 1.30, Centro 0.96; max=7 -->
+          <!-- width 440, padding left 40, right 20, bar area=380, 5 bars, gap=76, bar w=50 -->
+          <line x1="40" y1="170" x2="420" y2="170" stroke="#ede8dd" stroke-width="1"/>
+          <line x1="40" y1="130" x2="420" y2="130" stroke="#ede8dd" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="40" y1="90" x2="420" y2="90" stroke="#ede8dd" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="40" y1="50" x2="420" y2="50" stroke="#ede8dd" stroke-width="1" stroke-dasharray="3,3"/>
+          <text x="34" y="173" font-size="9" fill="#9c7a50" text-anchor="end">0</text>
+          <text x="34" y="133" font-size="9" fill="#9c7a50" text-anchor="end">2</text>
+          <text x="34" y="93" font-size="9" fill="#9c7a50" text-anchor="end">4</text>
+          <text x="34" y="53" font-size="9" fill="#9c7a50" text-anchor="end">6</text>
+          <!-- h = val/7 * 160; y = 170 - h -->
+          <!-- Levante: h=156.6, y=13 -->
+          <rect x="52" y="13" width="50" height="157" fill="#6b1320" rx="1"/>
+          <text x="77" y="8" font-size="9" fill="#6b1320" text-anchor="middle" font-weight="700">6,86</text>
+          <!-- Norte: h=57.8, y=112 -->
+          <rect x="128" y="112" width="50" height="58" fill="#9c3040" rx="1"/>
+          <text x="153" y="107" font-size="9" fill="#9c3040" text-anchor="middle">2,53</text>
+          <!-- Canarias: h=31.5, y=138 -->
+          <rect x="204" y="138" width="50" height="32" fill="#b55040" rx="1"/>
+          <text x="229" y="133" font-size="9" fill="#b55040" text-anchor="middle">1,38</text>
+          <!-- Andalucia: h=29.7, y=140 -->
+          <rect x="280" y="140" width="50" height="30" fill="#c97050" rx="1"/>
+          <text x="305" y="135" font-size="9" fill="#c97050" text-anchor="middle">1,30</text>
+          <!-- Centro: h=22, y=148 -->
+          <rect x="356" y="148" width="50" height="22" fill="#c9a87c" rx="1"/>
+          <text x="381" y="143" font-size="9" fill="#9c7a50" text-anchor="middle">0,96</text>
+          <!-- X labels -->
+          <text x="77" y="184" font-size="9" fill="#3d2010" text-anchor="middle">Levante</text>
+          <text x="153" y="184" font-size="9" fill="#3d2010" text-anchor="middle">Norte</text>
+          <text x="229" y="184" font-size="9" fill="#3d2010" text-anchor="middle">Canarias</text>
+          <text x="305" y="184" font-size="9" fill="#3d2010" text-anchor="middle">Andalucía</text>
+          <text x="381" y="184" font-size="9" fill="#3d2010" text-anchor="middle">Centro</text>
+          <text x="77" y="196" font-size="9" fill="#6b1320" text-anchor="middle" font-weight="700">52,7%</text>
+          <text x="153" y="196" font-size="9" fill="#9c3040" text-anchor="middle">19,4%</text>
+          <text x="229" y="196" font-size="9" fill="#b55040" text-anchor="middle">10,6%</text>
+          <text x="305" y="196" font-size="9" fill="#c97050" text-anchor="middle">10,0%</text>
+          <text x="381" y="196" font-size="9" fill="#9c7a50" text-anchor="middle">7,4%</text>
+        </svg>
+      </div>
+      <div class="flex-col">
+        <div class="kpi-box"><div class="kl">Peso de Levante</div><div class="kv">52,7%</div><div class="ks">6,86 M€ sobre 13,03 M€ totales</div></div>
+        <div class="kpi-box"><div class="kl">Top 3 zonas</div><div class="kv">82,6%</div><div class="ks">Levante + Norte + Canarias</div></div>
+        <div class="insight" style="flex:1;">
+          La concentración en Levante es operativamente eficiente hoy. Sin embargo, <strong>cualquier disrupción regional</strong> (clima, competencia local, cambio de hábitos) impacta directamente más de la mitad del negocio.
+        </div>
+      </div>
+    </div>
+    <div class="source">Fuente: dataset consolidado de ventas de Bodegas Martínez</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 08 — GEOGRAFÍA: CRECIMIENTO
+═══════════════════════════════════════════════════ -->
+<div class="slide" id="s8">
+  <div class="hbar"><span class="section-tag">Geografía</span><span class="slide-counter">08 / 21</span></div>
+  <div class="content">
+    <div class="slide-title">Las mejores aceleraciones no siempre están en la zona más grande</div>
+    <div class="slide-sub">Para crecer mejor, no basta con invertir donde ya se vende más.</div>
+    <div class="two-col two-col-6040" style="flex:1;min-height:0;">
+      <div class="panel">
+        <h4>Crecimiento Ene–Jun 2023 vs 2022 por zona (%)</h4>
+        <svg viewBox="0 0 440 200" preserveAspectRatio="xMidYMid meet" style="width:100%;display:block;">
+          <line x1="40" y1="170" x2="420" y2="170" stroke="#ede8dd" stroke-width="1"/>
+          <line x1="40" y1="130" x2="420" y2="130" stroke="#ede8dd" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="40" y1="90" x2="420" y2="90" stroke="#ede8dd" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="40" y1="50" x2="420" y2="50" stroke="#ede8dd" stroke-width="1" stroke-dasharray="3,3"/>
+          <text x="34" y="173" font-size="9" fill="#9c7a50" text-anchor="end">0</text>
+          <text x="34" y="133" font-size="9" fill="#9c7a50" text-anchor="end">10</text>
+          <text x="34" y="93" font-size="9" fill="#9c7a50" text-anchor="end">20</text>
+          <text x="34" y="53" font-size="9" fill="#9c7a50" text-anchor="end">30</text>
+          <!-- max=30, h=val/30*160; Levante 11.5, Norte 15.7, Canarias 24.4, Andalucia 16.0, Centro 3.8 -->
+          <rect x="52" y="108" width="50" height="62" fill="#9c3040" rx="1"/>
+          <text x="77" y="103" font-size="9" fill="#9c3040" text-anchor="middle">11,5%</text>
+          <rect x="128" y="86" width="50" height="84" fill="#5a7c3a" rx="1"/>
+          <text x="153" y="81" font-size="9" fill="#5a7c3a" text-anchor="middle">15,7%</text>
+          <rect x="204" y="40" width="50" height="130" fill="#5a7c3a" rx="1"/>
+          <text x="229" y="35" font-size="9" fill="#5a7c3a" text-anchor="middle" font-weight="700">24,4%</text>
+          <rect x="280" y="84" width="50" height="86" fill="#5a7c3a" rx="1"/>
+          <text x="305" y="79" font-size="9" fill="#5a7c3a" text-anchor="middle">16,0%</text>
+          <rect x="356" y="150" width="50" height="20" fill="#c9a87c" rx="1"/>
+          <text x="381" y="145" font-size="9" fill="#9c7a50" text-anchor="middle">3,8%</text>
+          <text x="77" y="184" font-size="9" fill="#3d2010" text-anchor="middle">Levante</text>
+          <text x="153" y="184" font-size="9" fill="#3d2010" text-anchor="middle">Norte</text>
+          <text x="229" y="184" font-size="9" fill="#3d2010" text-anchor="middle">Canarias</text>
+          <text x="305" y="184" font-size="9" fill="#3d2010" text-anchor="middle">Andalucía</text>
+          <text x="381" y="184" font-size="9" fill="#3d2010" text-anchor="middle">Centro</text>
+        </svg>
+      </div>
+      <div class="flex-col">
+        <div class="kpi-box kpi-green"><div class="kl">Mayor crecimiento relativo</div><div class="kv">Canarias</div><div class="ks">+24,4% — la zona que más acelera</div></div>
+        <div class="insight" style="flex:1;">
+          <strong>Canarias</strong> es la zona con mayor crecimiento relativo.<br/><br/>
+          <strong>Norte y Andalucía</strong> también avanzan por encima de la media general (+13,4%).<br/><br/>
+          <strong>Levante</strong> sigue creciendo a +11,5%, pero lo hace sobre una base ya muy alta. <strong>Centro</strong> está rezagado (+3,8%) y merece atención.
+        </div>
+      </div>
+    </div>
+    <div class="source">Fuente: dataset consolidado de ventas de Bodegas Martínez</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 09 — CANALES: TAMAÑO
+═══════════════════════════════════════════════════ -->
+<div class="slide" id="s9">
+  <div class="hbar"><span class="section-tag">Canales</span><span class="slide-counter">09 / 21</span></div>
+  <div class="content">
+    <div class="slide-title">Restaurantes sostienen la mayor parte del negocio</div>
+    <div class="slide-sub">El mix de cliente confirma dónde está hoy la densidad comercial.</div>
+    <div class="two-col two-col-6040" style="flex:1;min-height:0;">
+      <div class="panel">
+        <h4>Ventas por tipo de cliente (M€)</h4>
+        <svg viewBox="0 0 480 210" preserveAspectRatio="xMidYMid meet" style="width:100%;display:block;">
+          <!-- 8 channels, max=6M. area=460-45=415, gap≈52, bar w=36 -->
+          <!-- Rest 5.46 Norte 2.55 Aloj 2.05 Com 1.29 Otros 0.78 Ocio 0.63 RestoSoc 0.18 SinCat 0.09 -->
+          <!-- h = val/6 * 160 -->
+          <line x1="40" y1="175" x2="465" y2="175" stroke="#ede8dd" stroke-width="1"/>
+          <line x1="40" y1="135" x2="465" y2="135" stroke="#ede8dd" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="40" y1="95" x2="465" y2="95" stroke="#ede8dd" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="40" y1="55" x2="465" y2="55" stroke="#ede8dd" stroke-width="1" stroke-dasharray="3,3"/>
+          <text x="34" y="178" font-size="8" fill="#9c7a50" text-anchor="end">0</text>
+          <text x="34" y="138" font-size="8" fill="#9c7a50" text-anchor="end">2</text>
+          <text x="34" y="98" font-size="8" fill="#9c7a50" text-anchor="end">4</text>
+          <text x="34" y="58" font-size="8" fill="#9c7a50" text-anchor="end">6</text>
+          <!-- Rest: h=145.6, y=29 -->
+          <rect x="48" y="29" width="36" height="146" fill="#6b1320" rx="1"/>
+          <text x="66" y="24" font-size="8" fill="#6b1320" text-anchor="middle">5,46</text>
+          <!-- Bares: h=68, y=107 -->
+          <rect x="100" y="107" width="36" height="68" fill="#9c3040" rx="1"/>
+          <text x="118" y="102" font-size="8" fill="#9c3040" text-anchor="middle">2,55</text>
+          <!-- Aloj: h=54.7, y=120 -->
+          <rect x="152" y="120" width="36" height="55" fill="#b55040" rx="1"/>
+          <text x="170" y="115" font-size="8" fill="#b55040" text-anchor="middle">2,05</text>
+          <!-- Comercios: h=34.4, y=140 -->
+          <rect x="204" y="141" width="36" height="34" fill="#c97050" rx="1"/>
+          <text x="222" y="136" font-size="8" fill="#c97050" text-anchor="middle">1,29</text>
+          <!-- Otros: h=20.8, y=154 -->
+          <rect x="256" y="154" width="36" height="21" fill="#c9a87c" rx="1"/>
+          <text x="274" y="149" font-size="8" fill="#9c7a50" text-anchor="middle">0,78</text>
+          <!-- Ocio: h=16.8, y=158 -->
+          <rect x="308" y="158" width="36" height="17" fill="#d4b896" rx="1"/>
+          <text x="326" y="153" font-size="8" fill="#9c7a50" text-anchor="middle">0,63</text>
+          <!-- ReSoc: h=4.8, y=170 -->
+          <rect x="360" y="170" width="36" height="5" fill="#ded0ba" rx="1"/>
+          <text x="378" y="165" font-size="8" fill="#9c7a50" text-anchor="middle">0,18</text>
+          <!-- SinCat: h=2.4, y=172 -->
+          <rect x="412" y="172" width="36" height="3" fill="#ede8dd" rx="1"/>
+          <text x="430" y="167" font-size="8" fill="#9c7a50" text-anchor="middle">0,09</text>
+          <!-- Labels -->
+          <text x="66" y="190" font-size="8" fill="#3d2010" text-anchor="middle">Rest.</text>
+          <text x="118" y="190" font-size="8" fill="#3d2010" text-anchor="middle">Bares</text>
+          <text x="170" y="190" font-size="8" fill="#3d2010" text-anchor="middle">Aloj.</text>
+          <text x="222" y="190" font-size="8" fill="#3d2010" text-anchor="middle">Com.</text>
+          <text x="274" y="190" font-size="8" fill="#3d2010" text-anchor="middle">Otros</text>
+          <text x="326" y="190" font-size="8" fill="#3d2010" text-anchor="middle">Ocio</text>
+          <text x="378" y="190" font-size="8" fill="#3d2010" text-anchor="middle">R.Soc.</text>
+          <text x="430" y="190" font-size="8" fill="#3d2010" text-anchor="middle">S/Cat.</text>
+          <text x="66" y="202" font-size="8" fill="#6b1320" text-anchor="middle" font-weight="700">41,9%</text>
+          <text x="118" y="202" font-size="8" fill="#9c3040" text-anchor="middle">19,6%</text>
+          <text x="170" y="202" font-size="8" fill="#b55040" text-anchor="middle">15,7%</text>
+          <text x="222" y="202" font-size="8" fill="#c97050" text-anchor="middle">9,9%</text>
+        </svg>
+      </div>
+      <div class="flex-col">
+        <div class="kpi-box"><div class="kl">Peso Restaurantes</div><div class="kv">41,9%</div><div class="ks">5,46 M€ — canal dominante</div></div>
+        <div class="kpi-box"><div class="kl">Bares + Cafeterías</div><div class="kv">19,6%</div><div class="ks">2,55 M€ — segundo canal</div></div>
+        <div class="kpi-box"><div class="kl">HORECA total</div><div class="kv">77,2%</div><div class="ks">Rest. + Bares + Alojamientos</div></div>
+        <div class="insight">
+          <strong>Alojamientos</strong> (15,7%) es el canal con mayor potencial no explotado, especialmente en Canarias donde el turismo es intensivo.
+        </div>
+      </div>
+    </div>
+    <div class="source">Fuente: dataset consolidado de ventas de Bodegas Martínez</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 10 — CANALES: CRECIMIENTO
+═══════════════════════════════════════════════════ -->
+<div class="slide" id="s10">
+  <div class="hbar"><span class="section-tag">Canales</span><span class="slide-counter">10 / 21</span></div>
+  <div class="content">
+    <div class="slide-title">Ocio y restauración social aceleran más, aunque sobre bases menores</div>
+    <div class="slide-sub">Esto sirve para decidir dónde defender volumen y dónde buscar crecimiento incremental.</div>
+    <div class="two-col two-col-6040" style="flex:1;min-height:0;">
+      <div class="panel">
+        <h4>Crecimiento Ene–Jun 2023 vs 2022 por tipo de cliente (%)</h4>
+        <svg viewBox="0 0 480 200" preserveAspectRatio="xMidYMid meet" style="width:100%;display:block;">
+          <!-- max=30; Rest 14.6 ByC 14.4 Aloj 10.6 OtrosSec 18.9 Ocio 23.1 RestSoc 24.5 Com 2.7 SinCat -2.4 -->
+          <line x1="40" y1="170" x2="465" y2="170" stroke="#ede8dd" stroke-width="1"/>
+          <line x1="40" y1="130" x2="465" y2="130" stroke="#ede8dd" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="40" y1="90" x2="465" y2="90" stroke="#ede8dd" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="40" y1="50" x2="465" y2="50" stroke="#ede8dd" stroke-width="1" stroke-dasharray="3,3"/>
+          <text x="34" y="173" font-size="8" fill="#9c7a50" text-anchor="end">0</text>
+          <text x="34" y="133" font-size="8" fill="#9c7a50" text-anchor="end">10</text>
+          <text x="34" y="93" font-size="8" fill="#9c7a50" text-anchor="end">20</text>
+          <text x="34" y="53" font-size="8" fill="#9c7a50" text-anchor="end">30</text>
+          <!-- h=val/30*160; y=170-h -->
+          <rect x="48" y="92" width="36" height="78" fill="#9c3040" rx="1"/><text x="66" y="87" font-size="8" fill="#9c3040" text-anchor="middle">14,6%</text>
+          <rect x="100" y="93" width="36" height="77" fill="#9c3040" rx="1"/><text x="118" y="88" font-size="8" fill="#9c3040" text-anchor="middle">14,4%</text>
+          <rect x="152" y="114" width="36" height="57" fill="#b55040" rx="1"/><text x="170" y="109" font-size="8" fill="#b55040" text-anchor="middle">10,6%</text>
+          <rect x="204" y="69" width="36" height="101" fill="#5a7c3a" rx="1"/><text x="222" y="64" font-size="8" fill="#5a7c3a" text-anchor="middle">18,9%</text>
+          <rect x="256" y="46" width="36" height="124" fill="#5a7c3a" rx="1"/><text x="274" y="41" font-size="8" fill="#5a7c3a" text-anchor="middle">23,1%</text>
+          <rect x="308" y="40" width="36" height="130" fill="#5a7c3a" rx="1"/><text x="326" y="35" font-size="8" fill="#5a7c3a" font-weight="700" text-anchor="middle">24,5%</text>
+          <rect x="360" y="156" width="36" height="14" fill="#c9a87c" rx="1"/><text x="378" y="151" font-size="8" fill="#9c7a50" text-anchor="middle">2,7%</text>
+          <rect x="412" y="170" width="36" height="9" fill="#9c1c30" rx="1" transform="rotate(180,430,170)"/>
+          <text x="430" y="187" font-size="8" fill="#9c1c30" text-anchor="middle">-2,4%</text>
+          <text x="66" y="184" font-size="8" fill="#3d2010" text-anchor="middle">Rest.</text>
+          <text x="118" y="184" font-size="8" fill="#3d2010" text-anchor="middle">Bares</text>
+          <text x="170" y="184" font-size="8" fill="#3d2010" text-anchor="middle">Aloj.</text>
+          <text x="222" y="184" font-size="8" fill="#3d2010" text-anchor="middle">Otros</text>
+          <text x="274" y="184" font-size="8" fill="#3d2010" text-anchor="middle">Ocio</text>
+          <text x="326" y="184" font-size="8" fill="#3d2010" text-anchor="middle">R.Soc.</text>
+          <text x="378" y="184" font-size="8" fill="#3d2010" text-anchor="middle">Com.</text>
+          <text x="430" y="195" font-size="8" fill="#9c1c30" text-anchor="middle">S/Cat.</text>
+        </svg>
+      </div>
+      <div class="flex-col">
+        <div class="kpi-box kpi-green"><div class="kl">Canal de mayor aceleración</div><div class="kv">Rest. Social</div><div class="ks">+24,5% — aunque base pequeña (0,18 M€)</div></div>
+        <div class="insight" style="flex:1;">
+          <strong>Restaurantes</strong> y <strong>Bares</strong> crecen a ~14% — hay que <strong>defender</strong> ese volumen.<br/><br/>
+          <strong>Ocio y Restauración Social</strong> aceleran más (+23–24%) y conviene <strong>acompañar</strong> ese crecimiento con más cobertura.<br/><br/>
+          <strong>Comercios</strong> apenas crece (+2,7%). Vale la pena revisar si el canal está bien trabajado o si hay efecto de sustitución por otros formatos.
+        </div>
+      </div>
+    </div>
+    <div class="source">Fuente: dataset consolidado de ventas de Bodegas Martínez</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 11 — PORTAFOLIO: CATEGORÍAS
+═══════════════════════════════════════════════════ -->
+<div class="slide" id="s11">
+  <div class="hbar"><span class="section-tag">Portafolio</span><span class="slide-counter">11 / 21</span></div>
+  <div class="content">
+    <div class="slide-title">La categoría Estándar es el verdadero motor del negocio</div>
+    <div class="slide-sub">No solo pesa más; también explica la mayor parte del crecimiento en valor absoluto.</div>
+    <div class="two-col two-col-6040" style="flex:1;min-height:0;">
+      <div class="panel">
+        <h4>Ventas por categoría (M€)</h4>
+        <svg viewBox="0 0 340 210" preserveAspectRatio="xMidYMid meet" style="width:100%;display:block;">
+          <!-- Estándar 7.18 Premium 4.8 Estratégico 1.05; max=8 -->
+          <line x1="40" y1="175" x2="310" y2="175" stroke="#ede8dd" stroke-width="1"/>
+          <line x1="40" y1="135" x2="310" y2="135" stroke="#ede8dd" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="40" y1="95" x2="310" y2="95" stroke="#ede8dd" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="40" y1="55" x2="310" y2="55" stroke="#ede8dd" stroke-width="1" stroke-dasharray="3,3"/>
+          <text x="34" y="178" font-size="9" fill="#9c7a50" text-anchor="end">0</text>
+          <text x="34" y="138" font-size="9" fill="#9c7a50" text-anchor="end">2</text>
+          <text x="34" y="98" font-size="9" fill="#9c7a50" text-anchor="end">4</text>
+          <text x="34" y="58" font-size="9" fill="#9c7a50" text-anchor="end">6</text>
+          <!-- h=val/8*160; Est 143.6 y=31 -->
+          <rect x="60" y="31" width="60" height="144" fill="#6b1320" rx="1"/>
+          <text x="90" y="26" font-size="9" fill="#6b1320" text-anchor="middle" font-weight="700">7,18</text>
+          <!-- Prem: h=96 y=79 -->
+          <rect x="150" y="79" width="60" height="96" fill="#9c3040" rx="1"/>
+          <text x="180" y="74" font-size="9" fill="#9c3040" text-anchor="middle">4,80</text>
+          <!-- Estrat: h=21 y=154 -->
+          <rect x="240" y="154" width="60" height="21" fill="#c9a87c" rx="1"/>
+          <text x="270" y="149" font-size="9" fill="#9c7a50" text-anchor="middle">1,05</text>
+          <text x="90" y="190" font-size="10" fill="#3d2010" text-anchor="middle">Estándar</text>
+          <text x="90" y="202" font-size="9" fill="#6b1320" text-anchor="middle" font-weight="700">55,1%</text>
+          <text x="180" y="190" font-size="10" fill="#3d2010" text-anchor="middle">Premium</text>
+          <text x="180" y="202" font-size="9" fill="#9c3040" text-anchor="middle">36,9%</text>
+          <text x="270" y="190" font-size="10" fill="#3d2010" text-anchor="middle">Estratégico</text>
+          <text x="270" y="202" font-size="9" fill="#9c7a50" text-anchor="middle">8,0%</text>
+        </svg>
+      </div>
+      <div class="flex-col">
+        <div class="kpi-box"><div class="kl">Estándar</div><div class="kv">55,1%</div><div class="ks">7,18 M€ — motor de volumen</div></div>
+        <div class="kpi-box"><div class="kl">Premium</div><div class="kv">36,9%</div><div class="ks">4,80 M€ — motor de valor</div></div>
+        <div class="kpi-box kpi-amber"><div class="kl">Estratégico</div><div class="kv">8,0%</div><div class="ks">1,05 M€ — rol a revisar</div></div>
+        <div class="insight">
+          Premium ya tiene <strong>masa crítica suficiente</strong> para trabajar mix y rentabilidad. Estratégico aporta poco al crecimiento.
+        </div>
+      </div>
+    </div>
+    <div class="source">Fuente: dataset consolidado de ventas de Bodegas Martínez</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 12 — PORTAFOLIO: CRECIMIENTO POR CATEGORÍA
+═══════════════════════════════════════════════════ -->
+<div class="slide" id="s12">
+  <div class="hbar"><span class="section-tag">Portafolio</span><span class="slide-counter">12 / 21</span></div>
+  <div class="content">
+    <div class="slide-title">El crecimiento también viene liderado por Estándar</div>
+    <div class="slide-sub">Eso abre una conversación importante sobre equilibrio entre volumen y valor.</div>
+    <div class="two-col two-col-6040" style="flex:1;min-height:0;">
+      <div class="panel">
+        <h4>Crecimiento Ene–Jun 2023 vs 2022 por categoría (%)</h4>
+        <svg viewBox="0 0 340 200" preserveAspectRatio="xMidYMid meet" style="width:100%;display:block;">
+          <!-- max=20; Est 15.6 Prem 12.5 Estrat 2.2 -->
+          <line x1="40" y1="170" x2="310" y2="170" stroke="#ede8dd" stroke-width="1"/>
+          <line x1="40" y1="130" x2="310" y2="130" stroke="#ede8dd" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="40" y1="90" x2="310" y2="90" stroke="#ede8dd" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="40" y1="50" x2="310" y2="50" stroke="#ede8dd" stroke-width="1" stroke-dasharray="3,3"/>
+          <text x="34" y="173" font-size="9" fill="#9c7a50" text-anchor="end">0</text>
+          <text x="34" y="133" font-size="9" fill="#9c7a50" text-anchor="end">5</text>
+          <text x="34" y="93" font-size="9" fill="#9c7a50" text-anchor="end">10</text>
+          <text x="34" y="53" font-size="9" fill="#9c7a50" text-anchor="end">15</text>
+          <!-- h=val/20*160 -->
+          <rect x="60" y="46" width="60" height="124" fill="#6b1320" rx="1"/>
+          <text x="90" y="41" font-size="9" fill="#6b1320" text-anchor="middle" font-weight="700">+15,6%</text>
+          <rect x="150" y="70" width="60" height="100" fill="#9c3040" rx="1"/>
+          <text x="180" y="65" font-size="9" fill="#9c3040" text-anchor="middle">+12,5%</text>
+          <rect x="240" y="152" width="60" height="18" fill="#c9a87c" rx="1"/>
+          <text x="270" y="147" font-size="9" fill="#9c7a50" text-anchor="middle">+2,2%</text>
+          <text x="90" y="185" font-size="10" fill="#3d2010" text-anchor="middle">Estándar</text>
+          <text x="180" y="185" font-size="10" fill="#3d2010" text-anchor="middle">Premium</text>
+          <text x="270" y="185" font-size="10" fill="#3d2010" text-anchor="middle">Estratégico</text>
+        </svg>
+      </div>
+      <div class="flex-col">
+        <div class="insight" style="flex:1;">
+          <strong>Estándar crece más en euros absolutos</strong> que el resto de categorías, lo que confirma su rol como motor principal.<br/><br/>
+          <strong>Premium</strong> ya tiene masa crítica suficiente para trabajar mix y rentabilidad — crecer aquí tiene mayor impacto en margen.<br/><br/>
+          <strong>Estratégico</strong> aporta muy poco al crecimiento (+2,2%) y conviene revisar su posicionamiento y cobertura.
+        </div>
+        <div class="kpi-box kpi-amber">
+          <div class="kl">Pregunta clave para dirección</div>
+          <div style="font-size:13px;font-weight:700;color:#9c6c20;font-family:'Georgia',serif;margin-top:4px;">¿Crecer en volumen o mejorar el valor por botella?</div>
+          <div class="ks" style="margin-top:4px;">Ambas palancas están disponibles. Los datos permiten elegir con criterio.</div>
+        </div>
+      </div>
+    </div>
+    <div class="source">Fuente: dataset consolidado de ventas de Bodegas Martínez</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 13 — MARCAS
+═══════════════════════════════════════════════════ -->
+<div class="slide" id="s13">
+  <div class="hbar"><span class="section-tag">Marcas</span><span class="slide-counter">13 / 21</span></div>
+  <div class="content">
+    <div class="slide-title">El negocio tiene una marca claramente dominante</div>
+    <div class="slide-sub">La concentración por marca ayuda a decidir dónde invertir visibilidad y cobertura.</div>
+    <div class="two-col two-col-6040" style="flex:1;min-height:0;">
+      <div class="panel">
+        <h4>Top marcas por ventas (M€)</h4>
+        <div class="bar-list" style="margin-top:8px;">
+          <div class="bar-row"><div class="bar-lbl" style="width:130px;">Flor de Lis</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:#6b1320;">4,91 M€</div></div><div class="bar-val">37,7%</div></div>
+          <div class="bar-row"><div class="bar-lbl" style="width:130px;">Piel de Jade Esp.</div><div class="bar-track"><div class="bar-fill" style="width:32%;background:#9c3040;">1,58 M€</div></div><div class="bar-val">12,1%</div></div>
+          <div class="bar-row"><div class="bar-lbl" style="width:130px;">Flor de Canela</div><div class="bar-track"><div class="bar-fill" style="width:26%;background:#b55040;">1,27 M€</div></div><div class="bar-val">9,7%</div></div>
+          <div class="bar-row"><div class="bar-lbl" style="width:130px;">Agua de mar</div><div class="bar-track"><div class="bar-fill" style="width:24%;background:#c97050;">1,16 M€</div></div><div class="bar-val">8,9%</div></div>
+          <div class="bar-row"><div class="bar-lbl" style="width:130px;">Ámbar std</div><div class="bar-track"><div class="bar-fill" style="width:14%;background:#c9a87c;">0,67 M€</div></div><div class="bar-val">5,1%</div></div>
+          <div class="bar-row"><div class="bar-lbl" style="width:130px;">Pearl</div><div class="bar-track"><div class="bar-fill" style="width:14%;background:#c9a87c;">0,67 M€</div></div><div class="bar-val">5,1%</div></div>
+          <div class="bar-row"><div class="bar-lbl" style="width:130px;">Piel de Jade</div><div class="bar-track"><div class="bar-fill" style="width:12%;background:#d4b896;">0,66 M€</div></div><div class="bar-val">5,1%</div></div>
+          <div class="bar-row"><div class="bar-lbl" style="width:130px;">Amatista</div><div class="bar-track"><div class="bar-fill" style="width:12%;background:#d4b896;">0,60 M€</div></div><div class="bar-val">4,6%</div></div>
+          <div class="bar-row"><div class="bar-lbl" style="width:130px;">Pago de Kiara</div><div class="bar-track"><div class="bar-fill" style="width:11%;background:#ded0ba;color:#5a3e2b;">0,53 M€</div></div><div class="bar-val">4,1%</div></div>
+          <div class="bar-row"><div class="bar-lbl" style="width:130px;">Margot</div><div class="bar-track"><div class="bar-fill" style="width:7%;background:#ede8dd;color:#5a3e2b;">0,32 M€</div></div><div class="bar-val">2,5%</div></div>
+        </div>
+      </div>
+      <div class="flex-col">
+        <div class="kpi-box"><div class="kl">Marca líder</div><div class="kv" style="font-size:20px;">Flor de Lis</div><div class="ks">4,91 M€ — 37,7% del negocio</div></div>
+        <div class="insight" style="flex:1;">
+          <strong>Flor de Lis</strong> casi triplica a la segunda marca en facturación. Esta concentración implica que las decisiones de distribución, precio y visibilidad de esta marca tienen <strong>impacto desproporcionado</strong> en el resultado total.
+        </div>
+      </div>
+    </div>
+    <div class="source">Fuente: dataset consolidado de ventas de Bodegas Martínez</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 14 — PRODUCTOS TOP
+═══════════════════════════════════════════════════ -->
+<div class="slide" id="s14">
+  <div class="hbar"><span class="section-tag">Productos</span><span class="slide-counter">14 / 21</span></div>
+  <div class="content">
+    <div class="slide-title">Pocos vinos explican una parte enorme del resultado</div>
+    <div class="slide-sub">Los 5 vinos líderes concentran el 40,7% de la facturación total.</div>
+    <div class="two-col two-col-6040" style="flex:1;min-height:0;">
+      <div class="panel" style="overflow:auto;">
+        <h4>Top 8 productos por ventas</h4>
+        <table>
+          <thead><tr><th>Producto</th><th>Marca</th><th>Ventas</th><th>% total</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Flor de Lis Cruz de Ónix classic</strong></td><td>Flor de Lis</td><td style="color:#6b1320;font-weight:700;">2,27 M€</td><td style="color:#6b1320;font-weight:700;">17,4%</td></tr>
+            <tr><td>CUV. Ágata ST. 6EMe</td><td>Flor de Lis</td><td>0,93 M€</td><td>7,1%</td></tr>
+            <tr><td>Piel de Jade reserva familia</td><td>P. Jade Esp.</td><td>0,76 M€</td><td>5,8%</td></tr>
+            <tr><td>Ámbar B</td><td>Ámbar std</td><td>0,67 M€</td><td>5,1%</td></tr>
+            <tr><td>Piel de Jade LARGA MACERAC.</td><td>P. Jade Esp.</td><td>0,66 M€</td><td>5,1%</td></tr>
+            <tr><td>RVA. Ágata VG 3EMe</td><td>Flor de Lis</td><td>0,63 M€</td><td>4,8%</td></tr>
+            <tr><td>Piel de Jade reserva de la...</td><td>P. Jade Esp.</td><td>0,60 M€</td><td>4,6%</td></tr>
+            <tr><td>Agua de mar CR.04 3ECa 1b</td><td>Agua de mar</td><td>0,54 M€</td><td>4,1%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="flex-col">
+        <div class="kpi-box"><div class="kl">Producto líder</div><div class="kv" style="font-size:17px;">Flor de Lis Cruz de Ónix</div><div class="ks">2,27 M€ — 17,4% del negocio</div></div>
+        <div class="kpi-box"><div class="kl">Top 5 productos</div><div class="kv">40,7%</div><div class="ks">del total de facturación</div></div>
+        <div class="insight">
+          La concentración en un solo SKU es el <strong>mayor riesgo de portafolio</strong>. Cualquier problema de disponibilidad o competencia sobre este producto impacta directamente el resultado.
+        </div>
+      </div>
+    </div>
+    <div class="source">Fuente: dataset consolidado de ventas de Bodegas Martínez</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 15 — GANADORES Y ALARMAS
+═══════════════════════════════════════════════════ -->
+<div class="slide" id="s15">
+  <div class="hbar"><span class="section-tag">Productos</span><span class="slide-counter">15 / 21</span></div>
+  <div class="content">
+    <div class="slide-title">Los ganadores que tiran del crecimiento — y las referencias a vigilar</div>
+    <div class="slide-sub">Aquí están las referencias que merece la pena proteger, escalar y asegurar en distribución.</div>
+    <div class="two-col two-col-5050" style="flex:1;min-height:0;">
+      <div class="panel" style="overflow:auto;">
+        <h4 style="color:#2d6a2a;">Ganadores YoY — productos en crecimiento</h4>
+        <table>
+          <thead><tr><th>Producto</th><th>Marca</th><th>Δ€</th><th>Δ%</th></tr></thead>
+          <tbody>
+            <tr><td>Flor de Lis Cruz de Ónix</td><td>Flor de Lis</td><td class="pos">+263K€</td><td class="pos">+13,1%</td></tr>
+            <tr><td>Piel de Jade reserva</td><td>P. Jade Esp.</td><td class="pos">+119K€</td><td class="pos">+24,5%</td></tr>
+            <tr><td>Piel de Jade reserva 2</td><td>P. Jade Esp.</td><td class="pos">+95K€</td><td class="pos">+14,3%</td></tr>
+            <tr><td>Flor de Lis Cruz de Ónix 2</td><td>Flor de Lis</td><td class="pos">+81K€</td><td class="pos">+22,9%</td></tr>
+            <tr><td>Señorío de Brunel</td><td>Brunel</td><td class="pos">+80K€</td><td class="pos" style="color:#2d6a2a;font-weight:700;">+62,4%</td></tr>
+            <tr><td>Agua de mar CR.04 3ECa</td><td>Agua de mar</td><td class="pos">+65K€</td><td class="pos">+13,8%</td></tr>
+            <tr><td>Pearl</td><td>Pearl</td><td class="pos">+63K€</td><td class="pos">+35,6%</td></tr>
+            <tr><td>MGN Millenium 3EMe</td><td>Flor de Lis</td><td class="pos">+58K€</td><td class="pos">+35,9%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="panel" style="overflow:auto;">
+        <h4 style="color:#9c1c30;">Referencias a vigilar — caídas YoY</h4>
+        <table>
+          <thead><tr><th>Producto</th><th>Marca</th><th>Δ€</th><th>Δ%</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Pazo Lea Cabernet</strong></td><td>Pazo Lea</td><td class="neg">-30K€</td><td class="neg">-10,6%</td></tr>
+            <tr><td>Flor de Canela RIOJA BORDON</td><td>F. Canela</td><td class="neg">-20K€</td><td class="neg">-6,9%</td></tr>
+            <tr><td>Flor de Canela CABERNET SAUV</td><td>F. Canela</td><td class="neg">-12K€</td><td class="neg">-2,5%</td></tr>
+            <tr><td>Agua de mar R.01 2ECa 3b</td><td>Agua de mar</td><td class="neg">-7K€</td><td class="neg">-2,7%</td></tr>
+            <tr><td>Pazo Amatista R.97</td><td>Amatista</td><td class="neg">-2K€</td><td class="neg">-0,7%</td></tr>
+            <tr><td>Pearl</td><td>Pearl</td><td class="neg">-2K€</td><td class="neg">-0,5%</td></tr>
+          </tbody>
+        </table>
+        <div class="slide-note" style="margin-top:10px;font-size:10px;">Revisar si la caída responde a menor distribución, menor rotación o presión de precio. Cruzar con zona y tipo de cliente antes de actuar.</div>
+      </div>
+    </div>
+    <div class="source">Fuente: dataset consolidado de ventas de Bodegas Martínez</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 16 — PRECIO
+═══════════════════════════════════════════════════ -->
+<div class="slide" id="s16">
+  <div class="hbar"><span class="section-tag">Precio</span><span class="slide-counter">16 / 21</span></div>
+  <div class="content">
+    <div class="slide-title">La oportunidad no está solo en vender más unidades</div>
+    <div class="slide-sub">A nivel producto aparece una relación inversa moderada entre precio y volumen: r = –0,46.</div>
+    <div class="two-col two-col-6040" style="flex:1;min-height:0;">
+      <div class="panel">
+        <h4>Precio medio vs volumen vendido — scatter por producto</h4>
+        <svg viewBox="0 0 440 210" preserveAspectRatio="xMidYMid meet" style="width:100%;display:block;">
+          <!-- x=precio 0-10€ area 40-420=380; y=volumen 0-600K area 190-20=170 -->
+          <line x1="40" y1="190" x2="420" y2="190" stroke="#ede8dd" stroke-width="1"/>
+          <line x1="40" y1="20" x2="40" y2="190" stroke="#ede8dd" stroke-width="1"/>
+          <line x1="40" y1="156" x2="420" y2="156" stroke="#ede8dd" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="40" y1="122" x2="420" y2="122" stroke="#ede8dd" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="40" y1="88" x2="420" y2="88" stroke="#ede8dd" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="40" y1="54" x2="420" y2="54" stroke="#ede8dd" stroke-width="1" stroke-dasharray="3,3"/>
+          <!-- Y axis labels -->
+          <text x="34" y="193" font-size="8" fill="#9c7a50" text-anchor="end">0</text>
+          <text x="34" y="159" font-size="8" fill="#9c7a50" text-anchor="end">100K</text>
+          <text x="34" y="125" font-size="8" fill="#9c7a50" text-anchor="end">200K</text>
+          <text x="34" y="91" font-size="8" fill="#9c7a50" text-anchor="end">300K</text>
+          <text x="34" y="57" font-size="8" fill="#9c7a50" text-anchor="end">400K</text>
+          <!-- X axis labels: 0,1,2,3,4,5,6,7,8,9,10 -> x=40+i*38 -->
+          <text x="40" y="203" font-size="8" fill="#9c7a50" text-anchor="middle">0</text>
+          <text x="78" y="203" font-size="8" fill="#9c7a50" text-anchor="middle">1€</text>
+          <text x="116" y="203" font-size="8" fill="#9c7a50" text-anchor="middle">2€</text>
+          <text x="154" y="203" font-size="8" fill="#9c7a50" text-anchor="middle">3€</text>
+          <text x="192" y="203" font-size="8" fill="#9c7a50" text-anchor="middle">4€</text>
+          <text x="230" y="203" font-size="8" fill="#9c7a50" text-anchor="middle">5€</text>
+          <text x="268" y="203" font-size="8" fill="#9c7a50" text-anchor="middle">6€</text>
+          <text x="306" y="203" font-size="8" fill="#9c7a50" text-anchor="middle">7€</text>
+          <text x="344" y="203" font-size="8" fill="#9c7a50" text-anchor="middle">8€</text>
+          <!-- trend line: y=190 - (vol/600000)*170; x=40+(price)*38 -->
+          <line x1="60" y1="70" x2="380" y2="165" stroke="#c9a87c" stroke-width="1.5" stroke-dasharray="5,3" opacity=".7"/>
+          <!-- scatter points: (price, vol_k) -->
+          <!-- ~(1.2,540) (1.5,460) (1.8,390) (2.1,340) (2.1,280) (3.2,200) (3.5,190) (3.8,140) (4.3,500) (5.8,100) (5.9,100) (8.2,80) -->
+          <circle cx="86" cy="37" r="5" fill="#6b1320" opacity=".8"/><text x="94" y="41" font-size="8" fill="#6b1320">540K</text>
+          <circle cx="97" cy="59" r="5" fill="#6b1320" opacity=".8"/>
+          <circle cx="108" cy="80" r="4" fill="#9c3040" opacity=".8"/>
+          <circle cx="120" cy="94" r="4" fill="#9c3040" opacity=".8"/>
+          <circle cx="120" cy="111" r="4" fill="#9c3040" opacity=".8"/>
+          <circle cx="162" cy="134" r="4" fill="#b55040" opacity=".8"/>
+          <circle cx="173" cy="137" r="4" fill="#b55040" opacity=".8"/>
+          <circle cx="184" cy="148" r="3" fill="#c97050" opacity=".8"/>
+          <circle cx="204" cy="57" r="5" fill="#6b1320" opacity=".8"/><text x="212" y="61" font-size="8" fill="#6b1320">500K</text>
+          <circle cx="260" cy="161" r="3" fill="#c9a87c" opacity=".8"/>
+          <circle cx="264" cy="161" r="3" fill="#c9a87c" opacity=".8"/>
+          <circle cx="352" cy="167" r="3" fill="#d4b896" opacity=".8"/>
+          <text x="220" y="14" font-size="9" fill="#9c7a50" text-anchor="middle" font-style="italic">r = –0,46  (correlación inversa moderada)</text>
+        </svg>
+      </div>
+      <div class="flex-col">
+        <div class="insight" style="flex:1;">
+          Los productos más baratos tienden a mover más volumen, pero <strong>Premium ya pesa lo suficiente</strong> como para trabajar mejor el mix, no solo las unidades.<br/><br/>
+          La correlación negativa moderada (r=–0,46) indica que <strong>subir precio no destruye volumen de forma automática</strong>. Hay espacio para mejorar el precio medio con selección de surtido.
+        </div>
+        <div class="kpi-box kpi-amber">
+          <div class="kl">Precio medio actual</div>
+          <div class="kv">2,79 €</div>
+          <div class="ks">Ganar 0,20€/botella = +936K€ extra al año sin vender más unidades.</div>
+        </div>
+      </div>
+    </div>
+    <div class="source">Fuente: dataset consolidado de ventas de Bodegas Martínez</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 17 — PREVISIÓN DE VENTAS (EXTRA)
+═══════════════════════════════════════════════════ -->
+<div class="slide" id="s17">
+  <div class="hbar"><span class="section-tag">Previsión de ventas</span><span class="slide-counter">17 / 21</span></div>
+  <div class="content">
+    <div class="slide-title">Proyección de ventas: H2 2023 y horizonte 2024</div>
+    <div class="slide-sub">Extrapolación basada en la tendencia de crecimiento observada (+13,4% interanual) y la estacionalidad histórica.</div>
+    <div class="fc-grid">
+      <div class="fc-box"><div class="fl">Previsión H2 2023</div><div class="fv">7,4 M€</div><div class="fd">Asumiendo +13% sobre H2 2022</div></div>
+      <div class="fc-box"><div class="fl">Cierre estimado 2023</div><div class="fv">14,4 M€</div><div class="fd">+13,4% sobre el total de 2022</div></div>
+      <div class="fc-box"><div class="fl">Previsión 2024 (base)</div><div class="fv">15,8 M€</div><div class="fd">Escenario conservador (+10%)</div></div>
+      <div class="fc-box"><div class="fl">Previsión 2024 (objetivo)</div><div class="fv">17,3 M€</div><div class="fd">Escenario activando las 5 palancas</div></div>
+    </div>
+    <div class="two-col two-col-6040" style="flex:1;min-height:0;margin-top:8px;">
+      <div class="chart-wrap" style="display:flex;flex-direction:column;">
+        <h4>Evolución real y proyección 2022–2024 (M€ anuales)</h4>
+        <svg viewBox="0 0 500 180" preserveAspectRatio="xMidYMid meet" style="flex:1;">
+          <!-- Bars: 2022 real=12.72 2023 est=14.4 2024 base=15.8 2024 obj=17.3; max=20 -->
+          <line x1="40" y1="150" x2="480" y2="150" stroke="#ede8dd" stroke-width="1"/>
+          <line x1="40" y1="110" x2="480" y2="110" stroke="#ede8dd" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="40" y1="70" x2="480" y2="70" stroke="#ede8dd" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="40" y1="30" x2="480" y2="30" stroke="#ede8dd" stroke-width="1" stroke-dasharray="3,3"/>
+          <text x="34" y="153" font-size="8" fill="#9c7a50" text-anchor="end">0</text>
+          <text x="34" y="113" font-size="8" fill="#9c7a50" text-anchor="end">5</text>
+          <text x="34" y="73" font-size="8" fill="#9c7a50" text-anchor="end">10</text>
+          <text x="34" y="33" font-size="8" fill="#9c7a50" text-anchor="end">15</text>
+          <!-- h = val/20*160 -->
+          <!-- 2022: 12.72 → h=101.8 y=48 -->
+          <rect x="60" y="48" width="70" height="102" fill="#6b1320" rx="1"/>
+          <text x="95" y="43" font-size="9" fill="#6b1320" text-anchor="middle" font-weight="700">12,7 M€</text>
+          <text x="95" y="165" font-size="9" fill="#3d2010" text-anchor="middle">2022 (real)</text>
+          <!-- 2023: 14.4 → h=115.2 y=35 -->
+          <rect x="160" y="35" width="70" height="115" fill="#9c3040" rx="1" stroke="#6b1320" stroke-width="1" stroke-dasharray="3,2"/>
+          <text x="195" y="30" font-size="9" fill="#9c3040" text-anchor="middle">14,4 M€</text>
+          <text x="195" y="165" font-size="9" fill="#3d2010" text-anchor="middle">2023 (estimado)</text>
+          <!-- 2024 base: 15.8 → h=126.4 y=24; proj bar lighter -->
+          <rect x="270" y="24" width="70" height="126" fill="#c9a87c" rx="1" opacity=".7"/>
+          <text x="305" y="19" font-size="9" fill="#9c7a50" text-anchor="middle">15,8 M€</text>
+          <text x="305" y="165" font-size="9" fill="#9c7a50" text-anchor="middle">2024 (base)</text>
+          <!-- 2024 obj: 17.3 → h=138.4 y=12 -->
+          <rect x="380" y="12" width="70" height="138" fill="#5a7c3a" rx="1" opacity=".7"/>
+          <text x="415" y="7" font-size="9" fill="#5a7c3a" text-anchor="middle">17,3 M€</text>
+          <text x="415" y="165" font-size="9" fill="#5a7c3a" text-anchor="middle">2024 (objetivo)</text>
+          <!-- Legend -->
+          <rect x="60" y="172" width="8" height="8" fill="#6b1320"/>
+          <text x="72" y="180" font-size="8" fill="#6b1320">Real</text>
+          <rect x="110" y="172" width="8" height="8" fill="#9c3040"/>
+          <text x="122" y="180" font-size="8" fill="#9c3040">Estimado</text>
+          <rect x="180" y="172" width="8" height="8" fill="#c9a87c" opacity=".7"/>
+          <text x="192" y="180" font-size="8" fill="#9c7a50">Proyección base</text>
+          <rect x="288" y="172" width="8" height="8" fill="#5a7c3a" opacity=".7"/>
+          <text x="300" y="180" font-size="8" fill="#5a7c3a">Proyección objetivo</text>
+        </svg>
+      </div>
+      <div class="flex-col">
+        <div class="slide-note" style="font-size:10px;margin:0;">Las proyecciones no son predicciones. Son escenarios condicionados a las decisiones comerciales que se tomen.</div>
+        <div class="insight" style="flex:1;">
+          <strong>Escenario base (+10%):</strong> Continuidad de tendencia sin cambios estructurales. Levante sigue sosteniendo el volumen.<br/><br/>
+          <strong>Escenario objetivo (+21%):</strong> Requiere activar las 5 palancas identificadas — expansión geográfica, mix Premium, defensa de producto líder, estacionalidad y canal Alojamientos Canarias.<br/><br/>
+          La diferencia entre escenarios es de <strong>1,5 M€</strong> — equivalente a abrir una nueva zona del tamaño de Centro.
+        </div>
+      </div>
+    </div>
+    <div class="source">Fuente: extrapolación sobre dataset consolidado de ventas de Bodegas Martínez. Proyecciones orientativas.</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 18 — IMPLICACIONES
+═══════════════════════════════════════════════════ -->
+<div class="slide" id="s18">
+  <div class="hbar"><span class="section-tag">Implicaciones</span><span class="slide-counter">18 / 21</span></div>
+  <div class="content">
+    <div class="slide-title">Qué haría mañana con esta foto del negocio</div>
+    <div class="slide-sub">La lógica es simple: proteger el núcleo, acelerar lo que ya responde y dejar de repartir esfuerzo igual en todas partes.</div>
+    <div class="kpi-grid kpi-grid-3" style="flex:1;min-height:0;align-content:start;margin-bottom:14px;">
+      <div class="kpi-box" style="border-top-color:#2d6a2a;">
+        <div class="kl">Acción 1 — Defender el núcleo</div>
+        <div style="font-size:13px;font-weight:700;color:#2d6a2a;margin:6px 0 4px;font-family:'Georgia',serif;">Proteger los vinos tractores</div>
+        <div style="font-size:11px;color:#5a3e2b;line-height:1.5;">Asegurar stock, ejecución comercial y visibilidad de los vinos tractores, especialmente donde ya son líderes.</div>
+      </div>
+      <div class="kpi-box" style="border-top-color:#5a7c3a;">
+        <div class="kl">Acción 2 — Acelerar donde despega</div>
+        <div style="font-size:13px;font-weight:700;color:#5a7c3a;margin:6px 0 4px;font-family:'Georgia',serif;">Foco en Canarias y Norte</div>
+        <div style="font-size:11px;color:#5a3e2b;line-height:1.5;">Dar más foco comercial a Canarias (+24,4%) y Norte (+15,7%), que crecen rápido sin depender de la inercia histórica de Levante.</div>
+      </div>
+      <div class="kpi-box" style="border-top-color:#9c6c20;">
+        <div class="kl">Acción 3 — Mejorar el mix</div>
+        <div style="font-size:13px;font-weight:700;color:#9c6c20;margin:6px 0 4px;font-family:'Georgia',serif;">Crecer en valor, no en volumen</div>
+        <div style="font-size:11px;color:#5a3e2b;line-height:1.5;">Trabajar precio, surtido y canal para que el crecimiento de volumen se convierta en más valor por botella, no en erosión de margen.</div>
+      </div>
+    </div>
+    <div class="insight">
+      <strong>Resumen ejecutivo de la acción:</strong> El negocio tiene base sólida y crecimiento probado. La siguiente fase no es crecer más deprisa — es <strong>crecer mejor</strong>: con más margen, más diversificación geográfica y menos dependencia de un solo SKU y una sola zona.
+    </div>
+    <div class="source">Fuente: dataset consolidado de ventas de Bodegas Martínez</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 19 — CUADRO DE MANDO
+═══════════════════════════════════════════════════ -->
+<div class="slide" id="s19">
+  <div class="hbar"><span class="section-tag">Seguimiento</span><span class="slide-counter">19 / 21</span></div>
+  <div class="content">
+    <div class="slide-title">El cuadro de mando mínimo que sí usaría cada mes</div>
+    <div class="slide-sub">No hace falta un sistema enorme para empezar a decidir mejor.</div>
+    <div class="kpi-grid kpi-grid-4" style="margin-bottom:14px;">
+      <div class="kpi-box" style="border-top-color:#6b1320;">
+        <div class="kl">Vista 1</div>
+        <div style="font-size:13px;font-weight:700;color:#6b1320;margin:6px 0 4px;font-family:'Georgia',serif;">Ventas por zona</div>
+        <div style="font-size:11px;color:#5a3e2b;line-height:1.5;">Comparación interanual y peso relativo de cada zona sobre el total.</div>
+      </div>
+      <div class="kpi-box" style="border-top-color:#9c3040;">
+        <div class="kl">Vista 2</div>
+        <div style="font-size:13px;font-weight:700;color:#9c3040;margin:6px 0 4px;font-family:'Georgia',serif;">Ventas por canal</div>
+        <div style="font-size:11px;color:#5a3e2b;line-height:1.5;">Tipo de cliente con crecimiento y rentabilidad media por canal.</div>
+      </div>
+      <div class="kpi-box" style="border-top-color:#b55040;">
+        <div class="kl">Vista 3</div>
+        <div style="font-size:13px;font-weight:700;color:#b55040;margin:6px 0 4px;font-family:'Georgia',serif;">Top productos</div>
+        <div style="font-size:11px;color:#5a3e2b;line-height:1.5;">Ganadores, caídas y concentración de portafolio.</div>
+      </div>
+      <div class="kpi-box" style="border-top-color:#9c6c20;">
+        <div class="kl">Vista 4</div>
+        <div style="font-size:13px;font-weight:700;color:#9c6c20;margin:6px 0 4px;font-family:'Georgia',serif;">Precio-volumen y mix</div>
+        <div style="font-size:11px;color:#5a3e2b;line-height:1.5;">Relación precio-volumen y evolución del mix por categoría.</div>
+      </div>
+    </div>
+    <div class="insight" style="margin-bottom:12px;">
+      Con estas cuatro vistas ya se pueden tomar <strong>decisiones comerciales mensuales</strong> con mucha más precisión. El siguiente paso natural sería incorporar objetivos, promociones y cobertura comercial por zona.
+    </div>
+    <div class="panel">
+      <h4>Cadencia de seguimiento recomendada</h4>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+        <div style="font-size:11px;color:#3d2010;"><strong style="color:#6b1320;">Mensual:</strong><br/>Dashboard de las 4 vistas. Revisión con equipo comercial. Alertas de desviación automáticas.</div>
+        <div style="font-size:11px;color:#3d2010;"><strong style="color:#6b1320;">Trimestral:</strong><br/>Análisis profundo de portafolio, clientes nuevos/perdidos y revisión del plan de acción.</div>
+        <div style="font-size:11px;color:#3d2010;"><strong style="color:#6b1320;">Anual:</strong><br/>Revisión estratégica completa. Actualización de previsiones y objetivos por zona y canal.</div>
+      </div>
+    </div>
+    <div class="source">Fuente: dataset consolidado de ventas de Bodegas Martínez</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 20 — PRÓXIMOS PASOS
+═══════════════════════════════════════════════════ -->
+<div class="slide" id="s20">
+  <div class="hbar"><span class="section-tag">Próximos pasos</span><span class="slide-counter">20 / 21</span></div>
+  <div class="content">
+    <div class="slide-title">Cinco palancas comerciales para los próximos 12 meses</div>
+    <div class="slide-sub">Cada acción tiene un KPI claro. El objetivo es convertir este análisis en un ritual comercial mensual con responsables y objetivos.</div>
+    <div style="display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;overflow:auto;">
+      <div style="display:grid;grid-template-columns:36px 1fr 160px;gap:10px;align-items:start;background:#fff;border:1px solid #ddd5c5;border-left:4px solid #6b1320;padding:10px 14px;border-radius:0 2px 2px 0;">
+        <div style="font-size:18px;font-weight:700;color:#6b1320;font-family:'Georgia',serif;">R1</div>
+        <div><div style="font-size:12px;font-weight:700;color:#2b1a0e;margin-bottom:2px;">Diversificar geografía: activar Centro y Andalucía</div><div style="font-size:11px;color:#5a3e2b;line-height:1.5;">Centro solo aporta 7,4% con mix Premium del 55%. Propuesta: comercial dedicado + objetivo +30% en 12 meses.</div></div>
+        <div style="font-size:10px;color:#9c7a50;font-style:italic;padding-top:2px;">KPI: % ventas Centro y Andalucía sobre total</div>
+      </div>
+      <div style="display:grid;grid-template-columns:36px 1fr 160px;gap:10px;align-items:start;background:#fff;border:1px solid #ddd5c5;border-left:4px solid #9c3040;padding:10px 14px;border-radius:0 2px 2px 0;">
+        <div style="font-size:18px;font-weight:700;color:#9c3040;font-family:'Georgia',serif;">R2</div>
+        <div><div style="font-size:12px;font-weight:700;color:#2b1a0e;margin-bottom:2px;">Blindar y ampliar el segmento Premium en Norte</div><div style="font-size:11px;color:#5a3e2b;line-height:1.5;">Norte tiene el cliente más premium (61% del mix) pero solo representa el 19,4% del negocio. Propuesta: acciones de upsell con referencias Estratégico.</div></div>
+        <div style="font-size:10px;color:#9c7a50;font-style:italic;padding-top:2px;">KPI: ratio Premium/Estándar en Norte por trimestre</div>
+      </div>
+      <div style="display:grid;grid-template-columns:36px 1fr 160px;gap:10px;align-items:start;background:#fff8ee;border:1px solid #d4b896;border-left:4px solid #9c1c30;padding:10px 14px;border-radius:0 2px 2px 0;">
+        <div style="font-size:18px;font-weight:700;color:#9c1c30;font-family:'Georgia',serif;">R3</div>
+        <div><div style="font-size:12px;font-weight:700;color:#2b1a0e;margin-bottom:2px;">Diagnóstico urgente de referencias en caída</div><div style="font-size:11px;color:#5a3e2b;line-height:1.5;">Pazo Lea Cabernet (-10,6%) y Flor de Canela Rioja Bord (-6,9%). Análisis de competencia, revisión de precio y visitas focalizadas a clientes que dejaron de comprar.</div></div>
+        <div style="font-size:10px;color:#9c7a50;font-style:italic;padding-top:2px;">KPI: recuperación a variación &lt;–5% en 6 meses</div>
+      </div>
+      <div style="display:grid;grid-template-columns:36px 1fr 160px;gap:10px;align-items:start;background:#fff;border:1px solid #ddd5c5;border-left:4px solid #5a7c3a;padding:10px 14px;border-radius:0 2px 2px 0;">
+        <div style="font-size:18px;font-weight:700;color:#5a7c3a;font-family:'Georgia',serif;">R4</div>
+        <div><div style="font-size:12px;font-weight:700;color:#2b1a0e;margin-bottom:2px;">Capitalizar la estacionalidad mayo–junio</div><div style="font-size:11px;color:#5a3e2b;line-height:1.5;">Los dos meses más fuertes son consistentes cada año. Previsión de stock en marzo, campaña HORECA en abril, promociones vinculadas a eventos gastronómicos.</div></div>
+        <div style="font-size:10px;color:#9c7a50;font-style:italic;padding-top:2px;">KPI: % crecimiento may–jun vs año anterior</div>
+      </div>
+      <div style="display:grid;grid-template-columns:36px 1fr 160px;gap:10px;align-items:start;background:#fff;border:1px solid #ddd5c5;border-left:4px solid #c9a87c;padding:10px 14px;border-radius:0 2px 2px 0;">
+        <div style="font-size:18px;font-weight:700;color:#9c7a50;font-family:'Georgia',serif;">R5</div>
+        <div><div style="font-size:12px;font-weight:700;color:#2b1a0e;margin-bottom:2px;">Desarrollar canal Alojamientos en Canarias</div><div style="font-size:11px;color:#5a3e2b;line-height:1.5;">Canarias tiene 373K€ en alojamientos vs 757K€ en restaurantes. El perfil turístico justifica acuerdos con cadenas hoteleras para carta de vinos exclusiva.</div></div>
+        <div style="font-size:10px;color:#9c7a50;font-style:italic;padding-top:2px;">KPI: ventas Alojamientos Canarias en 12 meses</div>
+      </div>
+    </div>
+    <div class="source">Fuente: dataset consolidado de ventas de Bodegas Martínez</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 21 — CIERRE
+═══════════════════════════════════════════════════ -->
+<div class="slide closing" id="s21">
+  <h2>El valor del dato aquí no está en hacer más informes.<br/><em>Está en saber dónde vender más,<br/>dónde vender mejor y dónde dejar de decidir a ciegas.</em></h2>
+  <p>Bodegas Martínez Lacuesta tiene 130 años de experiencia en el sector y un dataset que habla claro.<br/>El siguiente paso es convertir este análisis en un <strong style="color:#c9a87c;">ritual comercial mensual</strong> con responsables y objetivos.</p>
+  <div class="closing-bullets">
+    <div class="closing-bullet">Proteger los vinos que hoy sostienen la caja.</div>
+    <div class="closing-bullet">Escalar zonas y canales con mejor respuesta.</div>
+    <div class="closing-bullet">Gestionar el mix para crecer en valor, no solo en volumen.</div>
+    <div class="closing-bullet">Instalar un seguimiento mensual simple y accionable.</div>
+  </div>
+  <div class="closing-footer">Fuente: dataset consolidado de ventas de Bodegas Martínez · Mayo 2026</div>
+</div>
+
+</div><!-- /deck -->
+
+<!-- ══════════ NAV ══════════ -->
+<div class="nav" id="nav">
+  <button onclick="go(-1)">&#8592; Anterior</button>
+  <div class="dots" id="dots"></div>
+  <span class="ctr" id="ctr">1 / 21</span>
+  <button onclick="go(1)">Siguiente &#8594;</button>
+</div>
+
+<script>
+const TOTAL = 21;
+let cur = 1;
+const dotsEl = document.getElementById('dots');
+const ctrEl  = document.getElementById('ctr');
+
+for(let i=1;i<=TOTAL;i++){
+  const d=document.createElement('div');
+  d.className='dot'+(i===1?' active':'');
+  d.onclick=()=>goTo(i);
+  dotsEl.appendChild(d);
+}
+
+function goTo(n){
+  document.getElementById('s'+cur).classList.remove('active');
+  dotsEl.children[cur-1].classList.remove('active');
+  cur=Math.max(1,Math.min(TOTAL,n));
+  document.getElementById('s'+cur).classList.add('active');
+  dotsEl.children[cur-1].classList.add('active');
+  ctrEl.textContent=cur+' / '+TOTAL;
+}
+function go(d){goTo(cur+d);}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowDown') go(1);
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp') go(-1);
+});
+</script>
+</body>
+</html>
